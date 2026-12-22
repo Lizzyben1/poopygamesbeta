@@ -1,0 +1,1002 @@
+{
+ "m1": {
+  "shots": [
+   {
+    "angle": 26,
+    "power": 0.86,
+    "ability": null
+   }
+  ],
+  "score": 27388,
+  "used": 1
+ },
+ "m2": {
+  "shots": [
+   {
+    "angle": 10,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 66,
+    "power": 1,
+    "ability": null
+   }
+  ],
+  "score": 23741,
+  "used": 2
+ },
+ "m3": {
+  "shots": [
+   {
+    "angle": 70,
+    "power": 0.86,
+    "ability": null
+   },
+   {
+    "angle": 26,
+    "power": 1,
+    "ability": null
+   }
+  ],
+  "score": 24581,
+  "used": 2
+ },
+ "m4": {
+  "shots": [
+   {
+    "angle": 22,
+    "power": 1,
+    "ability": null
+   }
+  ],
+  "score": 42301,
+  "used": 1
+ },
+ "m5": {
+  "shots": [
+   {
+    "angle": 62,
+    "power": 0.86,
+    "ability": null
+   },
+   {
+    "angle": 54,
+    "power": 0.86,
+    "ability": null
+   }
+  ],
+  "score": 35416,
+  "used": 2
+ },
+ "d1": {
+  "shots": [
+   {
+    "angle": 26,
+    "power": 0.86,
+    "ability": 25
+   }
+  ],
+  "score": 40146,
+  "used": 1
+ },
+ "d2": {
+  "shots": [
+   {
+    "angle": 2,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 34,
+    "power": 0.86,
+    "ability": 48
+   }
+  ],
+  "score": 31117,
+  "used": 2
+ },
+ "d3": {
+  "shots": [
+   {
+    "angle": 18,
+    "power": 1,
+    "ability": 27
+   }
+  ],
+  "score": 45075,
+  "used": 1
+ },
+ "d4": {
+  "shots": [
+   {
+    "angle": 30,
+    "power": 1,
+    "ability": 43
+   },
+   {
+    "angle": 18,
+    "power": 1,
+    "ability": 20
+   }
+  ],
+  "score": 41101,
+  "used": 2
+ },
+ "d5": {
+  "shots": [
+   {
+    "angle": 18,
+    "power": 1,
+    "ability": 17
+   },
+   {
+    "angle": 34,
+    "power": 0.86,
+    "ability": 43
+   }
+  ],
+  "score": 46681,
+  "used": 2
+ },
+ "i1": {
+  "shots": [
+   {
+    "angle": 38,
+    "power": 0.86,
+    "ability": 31
+   }
+  ],
+  "score": 43813,
+  "used": 1
+ },
+ "i2": {
+  "shots": [
+   {
+    "angle": 66,
+    "power": 1,
+    "ability": 111
+   }
+  ],
+  "score": 39588,
+  "used": 1
+ },
+ "i3": {
+  "shots": [
+   {
+    "angle": 38,
+    "power": 1,
+    "ability": 29
+   },
+   {
+    "angle": 34,
+    "power": 1,
+    "ability": null
+   }
+  ],
+  "score": 44503,
+  "used": 2
+ },
+ "i4": {
+  "shots": [
+   {
+    "angle": 46,
+    "power": 0.86,
+    "ability": null
+   },
+   {
+    "angle": 34,
+    "power": 1,
+    "ability": 43
+   }
+  ],
+  "score": 48551,
+  "used": 2
+ },
+ "i5": {
+  "shots": [
+   {
+    "angle": 58,
+    "power": 0.86,
+    "ability": null
+   },
+   {
+    "angle": 30,
+    "power": 1,
+    "ability": 29
+   }
+  ],
+  "score": 65446,
+  "used": 2
+ },
+ "s1": {
+  "shots": [
+   {
+    "angle": 42,
+    "power": 1,
+    "ability": 58
+   },
+   {
+    "angle": 54,
+    "power": 1,
+    "ability": 89
+   }
+  ],
+  "score": 30886,
+  "used": 2
+ },
+ "s2": {
+  "shots": [
+   {
+    "angle": 22,
+    "power": 1,
+    "ability": 22
+   },
+   {
+    "angle": 22,
+    "power": 1,
+    "ability": null
+   }
+  ],
+  "score": 37687,
+  "used": 2
+ },
+ "s3": {
+  "shots": [
+   {
+    "angle": 18,
+    "power": 1,
+    "ability": 27
+   },
+   {
+    "angle": 50,
+    "power": 1,
+    "ability": 82
+   }
+  ],
+  "score": 40814,
+  "used": 2
+ },
+ "s4": {
+  "shots": [
+   {
+    "angle": 46,
+    "power": 1,
+    "ability": 58
+   },
+   {
+    "angle": 42,
+    "power": 1,
+    "ability": null
+   }
+  ],
+  "score": 38464,
+  "used": 2
+ },
+ "s5": {
+  "shots": [
+   {
+    "angle": 18,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 30,
+    "power": 1,
+    "ability": null
+   }
+  ],
+  "score": 48882,
+  "used": 2
+ },
+ "n1": {
+  "shots": [
+   {
+    "angle": 54,
+    "power": 0.86,
+    "ability": 44
+   },
+   {
+    "angle": 22,
+    "power": 1,
+    "ability": null
+   }
+  ],
+  "score": 43661,
+  "used": 2
+ },
+ "n2": {
+  "shots": [
+   {
+    "angle": 66,
+    "power": 0.86,
+    "ability": 100
+   }
+  ],
+  "score": 44060,
+  "used": 1
+ },
+ "n3": {
+  "shots": [
+   {
+    "angle": 34,
+    "power": 0.86,
+    "ability": 43
+   },
+   {
+    "angle": 18,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 62,
+    "power": 1,
+    "ability": 111
+   }
+  ],
+  "score": 55427,
+  "used": 3
+ },
+ "n4": {
+  "shots": [
+   {
+    "angle": 42,
+    "power": 0.86,
+    "ability": 63
+   },
+   {
+    "angle": 42,
+    "power": 1,
+    "ability": 77
+   }
+  ],
+  "score": 48650,
+  "used": 2
+ },
+ "n5": {
+  "shots": [
+   {
+    "angle": 10,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 46,
+    "power": 1,
+    "ability": 52
+   },
+   {
+    "angle": 10,
+    "power": 1,
+    "ability": 15
+   },
+   {
+    "angle": 34,
+    "power": 0.86,
+    "ability": null
+   }
+  ],
+  "score": 72930,
+  "used": 4
+ },
+ "j1": {
+  "shots": [
+   {
+    "angle": 54,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 26,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 38,
+    "power": 1,
+    "ability": null
+   }
+  ],
+  "score": 51916,
+  "used": 3
+ },
+ "j2": {
+  "shots": [
+   {
+    "angle": 62,
+    "power": 1,
+    "ability": 78
+   },
+   {
+    "angle": 38,
+    "power": 0.86,
+    "ability": null
+   }
+  ],
+  "score": 46620,
+  "used": 2
+ },
+ "j3": {
+  "shots": [
+   {
+    "angle": 70,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 18,
+    "power": 1,
+    "ability": 25
+   },
+   {
+    "angle": 42,
+    "power": 1,
+    "ability": null
+   }
+  ],
+  "score": 56882,
+  "used": 3
+ },
+ "j4": {
+  "shots": [
+   {
+    "angle": 2,
+    "power": 1,
+    "ability": 27
+   },
+   {
+    "angle": 26,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 58,
+    "power": 1,
+    "ability": 106
+   }
+  ],
+  "score": 62369,
+  "used": 3
+ },
+ "j5": {
+  "shots": [
+   {
+    "angle": 6,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 54,
+    "power": 0.86,
+    "ability": null
+   },
+   {
+    "angle": 46,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 66,
+    "power": 1,
+    "ability": 54
+   }
+  ],
+  "score": 53617,
+  "used": 4
+ },
+ "a1": {
+  "shots": [
+   {
+    "angle": 34,
+    "power": 1,
+    "ability": 55
+   },
+   {
+    "angle": 6,
+    "power": 1,
+    "ability": 16
+   },
+   {
+    "angle": 22,
+    "power": 1,
+    "ability": 44
+   }
+  ],
+  "score": 28854,
+  "used": 3
+ },
+ "a2": {
+  "shots": [
+   {
+    "angle": 62,
+    "power": 0.86,
+    "ability": null
+   },
+   {
+    "angle": 10,
+    "power": 1,
+    "ability": 21
+   },
+   {
+    "angle": 38,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 18,
+    "power": 0.86,
+    "ability": 17
+   }
+  ],
+  "score": 31299,
+  "used": 4
+ },
+ "a3": {
+  "shots": [
+   {
+    "angle": 66,
+    "power": 1,
+    "ability": 88
+   },
+   {
+    "angle": 58,
+    "power": 1,
+    "ability": 45
+   },
+   {
+    "angle": 38,
+    "power": 0.86,
+    "ability": null
+   },
+   {
+    "angle": 38,
+    "power": 1,
+    "ability": 64
+   }
+  ],
+  "score": 33002,
+  "used": 4
+ },
+ "a4": {
+  "shots": [
+   {
+    "angle": -2,
+    "power": 1,
+    "ability": 14
+   },
+   {
+    "angle": 54,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 50,
+    "power": 0.86,
+    "ability": null
+   }
+  ],
+  "score": 52364,
+  "used": 3
+ },
+ "a5": {
+  "shots": [
+   {
+    "angle": 34,
+    "power": 0.6,
+    "ability": 39
+   },
+   {
+    "angle": 70,
+    "power": 1,
+    "ability": 57
+   },
+   {
+    "angle": 30,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 34,
+    "power": 1,
+    "ability": null
+   }
+  ],
+  "score": 51743,
+  "used": 4
+ },
+ "h1": {
+  "shots": [
+   {
+    "angle": 10,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 66,
+    "power": 1,
+    "ability": 97
+   },
+   {
+    "angle": 42,
+    "power": 0.86,
+    "ability": null
+   }
+  ],
+  "score": 59148,
+  "used": 3
+ },
+ "h2": {
+  "shots": [
+   {
+    "angle": 62,
+    "power": 1,
+    "ability": 54
+   },
+   {
+    "angle": 6,
+    "power": 1,
+    "ability": 14
+   },
+   {
+    "angle": 34,
+    "power": 1,
+    "ability": 58
+   }
+  ],
+  "score": 44948,
+  "used": 3
+ },
+ "h3": {
+  "shots": [
+   {
+    "angle": 26,
+    "power": 1,
+    "ability": 38
+   },
+   {
+    "angle": 2,
+    "power": 0.86,
+    "ability": null
+   },
+   {
+    "angle": 58,
+    "power": 1,
+    "ability": 99
+   }
+  ],
+  "score": 44706,
+  "used": 3
+ },
+ "h4": {
+  "shots": [
+   {
+    "angle": 62,
+    "power": 1,
+    "ability": 53
+   },
+   {
+    "angle": 70,
+    "power": 1,
+    "ability": 95
+   },
+   {
+    "angle": 14,
+    "power": 1,
+    "ability": null
+   }
+  ],
+  "score": 54713,
+  "used": 3
+ },
+ "h5": {
+  "shots": [
+   {
+    "angle": 34,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 58,
+    "power": 1,
+    "ability": 70
+   },
+   {
+    "angle": 14,
+    "power": 1,
+    "ability": null
+   }
+  ],
+  "score": 60361,
+  "used": 3
+ },
+ "v2": {
+  "shots": [
+   {
+    "angle": 46,
+    "power": 1,
+    "ability": 44
+   },
+   {
+    "angle": 70,
+    "power": 1,
+    "ability": 88
+   },
+   {
+    "angle": 48,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 40,
+    "power": 0.92,
+    "ability": null
+   }
+  ],
+  "score": 49044,
+  "used": 4
+ },
+ "v3": {
+  "shots": [
+   {
+    "angle": 48,
+    "power": 0.92,
+    "ability": 75
+   },
+   {
+    "angle": 36,
+    "power": 1,
+    "ability": 67
+   },
+   {
+    "angle": 68,
+    "power": 0.92,
+    "ability": null
+   }
+  ],
+  "score": 54701,
+  "used": 3
+ },
+ "v4": {
+  "shots": [
+   {
+    "angle": 22,
+    "power": 0.86,
+    "ability": 17
+   },
+   {
+    "angle": 50,
+    "power": 0.86,
+    "ability": 63
+   },
+   {
+    "angle": 50,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 18,
+    "power": 0.86,
+    "ability": null
+   }
+  ],
+  "score": 55634,
+  "used": 4
+ },
+ "v5": {
+  "shots": [
+   {
+    "angle": 22,
+    "power": 0.92,
+    "ability": null
+   },
+   {
+    "angle": 54,
+    "power": 0.92,
+    "ability": null
+   },
+   {
+    "angle": 72,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 18,
+    "power": 0.84,
+    "ability": 35
+   }
+  ],
+  "score": 74363,
+  "used": 4
+ },
+ "v1": {
+  "shots": [
+   {
+    "angle": 28,
+    "power": 1,
+    "ability": 16
+   },
+   {
+    "angle": 8,
+    "power": 0.92,
+    "ability": 16
+   },
+   {
+    "angle": 56,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 12,
+    "power": 1,
+    "ability": null
+   }
+  ],
+  "score": 53987,
+  "used": 4
+ },
+ "c1": {
+  "shots": [
+   {
+    "angle": 18,
+    "power": 1,
+    "ability": 24
+   },
+   {
+    "angle": 18,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 54,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 46,
+    "power": 0.86,
+    "ability": 68
+   }
+  ],
+  "score": 89044,
+  "used": 4
+ },
+ "c2": {
+  "shots": [
+   {
+    "angle": 62,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 54,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 58,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 46,
+    "power": 0.86,
+    "ability": 67
+   },
+   {
+    "angle": 18,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 34,
+    "power": 0.6,
+    "ability": 34
+   }
+  ],
+  "score": 81839,
+  "used": 6
+ },
+ "c3": {
+  "shots": [
+   {
+    "angle": 6,
+    "power": 0.73,
+    "ability": null
+   },
+   {
+    "angle": 22,
+    "power": 1,
+    "ability": 24
+   },
+   {
+    "angle": 58,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 58,
+    "power": 0.86,
+    "ability": 67
+   },
+   {
+    "angle": 54,
+    "power": 1,
+    "ability": null
+   }
+  ],
+  "score": 94889,
+  "used": 5
+ },
+ "c4": {
+  "shots": [
+   {
+    "angle": 62,
+    "power": 0.86,
+    "ability": 55
+   },
+   {
+    "angle": 50,
+    "power": 0.86,
+    "ability": 54
+   },
+   {
+    "angle": 26,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 34,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 62,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 38,
+    "power": 0.73,
+    "ability": null
+   }
+  ],
+  "score": 100117,
+  "used": 6
+ },
+ "c5": {
+  "shots": [
+   {
+    "angle": 66,
+    "power": 1,
+    "ability": 86
+   },
+   {
+    "angle": 70,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 58,
+    "power": 1,
+    "ability": null
+   },
+   {
+    "angle": 54,
+    "power": 1,
+    "ability": 82
+   },
+   {
+    "angle": 10,
+    "power": 0.86,
+    "ability": null
+   },
+   {
+    "angle": 18,
+    "power": 1,
+    "ability": null
+   }
+  ],
+  "score": 119069,
+  "used": 6
+ }
+}
