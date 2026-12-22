@@ -1160,6 +1160,302 @@
       z-index: 150;
     }
     .sidebar-backdrop.open { display: block; }
+
+    /* ===== Mode Switcher (Add Game) ===== */
+    .mode-switcher {
+      display: inline-flex;
+      gap: 6px;
+      padding: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mode-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .mode-btn.active {
+      background: var(--accent-glow);
+      color: var(--accent);
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+    .add-mode-view { display: none; }
+    .add-mode-view.active { display: block; animation: fadeUp 0.18s ease; }
+
+    /* ===== Icon Cropper & Auto-Detected Icons ===== */
+    .detected-icons-wrap {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #1a1a1a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .detected-icons-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .detected-icon-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 9px 5px 5px;
+      background: var(--card);
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 12px;
+      transition: all 0.15s;
+      max-width: 195px;
+    }
+    .detected-icon-chip:hover {
+      border-color: var(--accent);
+      background: rgba(34,197,94,0.08);
+    }
+    .detected-icon-chip img {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      object-fit: cover;
+      background: #111;
+      flex-shrink: 0;
+    }
+    .detected-icon-chip span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .icon-cropper-wrap {
+      margin-top: 14px;
+      padding: 14px;
+      background: #1a1a1a;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    #iconCropCanvas {
+      width: 250px;
+      height: 250px;
+      border-radius: 10px;
+      border: 2px solid var(--border-light);
+      cursor: grab;
+      background: repeating-conic-gradient(#242424 0% 25%, #1c1c1c 0% 50%) 50% / 16px 16px;
+      touch-action: none;
+      flex-shrink: 0;
+    }
+    #iconCropCanvas.dragging { cursor: grabbing; border-color: var(--accent); }
+    .cropper-controls {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cropper-controls input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      padding: 0;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    /* ===== Broken Path Checker ===== */
+    .path-issue-list {
+      margin-top: 8px;
+      max-height: 170px;
+      overflow-y: auto;
+      background: #141414;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: #fde68a;
+      line-height: 1.65;
+    }
+
+    /* ===== Bulk Add Queue ===== */
+    .bulk-queue-item {
+      background: #1b1b1b;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: 60px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: start;
+    }
+    .bulk-thumb-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      border: 1px dashed var(--border-light);
+      background: #242424;
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      font-size: 18px;
+    }
+    .bulk-thumb-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .bulk-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bulk-item-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+    .bulk-item-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      align-items: center;
+    }
+    @media (max-width: 780px) {
+      .bulk-queue-item { grid-template-columns: 52px 1fr; }
+      .bulk-item-fields { grid-template-columns: 1fr; }
+    }
+
+    /* ===== Drag & Drop Manage Games ===== */
+    .drag-handle {
+      color: var(--text-dim);
+      cursor: grab;
+      padding: 4px 6px;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .drag-handle:hover { color: #fff; }
+    .drag-handle.disabled { opacity: 0.25; cursor: not-allowed; }
+    table.games-table tr.dragging-row { opacity: 0.45; }
+    table.games-table tr.drag-over-top td { border-top: 2px solid var(--accent) !important; }
+    table.games-table tr.drag-over-bottom td { border-bottom: 2px solid var(--accent) !important; }
+
+    /* ===== Update Log 2-Column & Chrome Alert Preview ===== */
+    .config-log-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.9fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .config-log-grid { grid-template-columns: 1fr; }
+    }
+    .log-counters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #1a1a1a;
+      color: var(--accent);
+    }
+    .counter-pill.warn { color: #fbbf24; border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.1); }
+    .counter-pill.err { color: #fca5a5; border-color: rgba(239,68,68,0.5); background: rgba(239,68,68,0.12); }
+
+    .chrome-alert-box {
+      background: #202124;
+      border: 1px solid #3c4043;
+      border-radius: 10px;
+      max-width: 448px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.65);
+      overflow: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .chrome-alert-header {
+      padding: 16px 20px 8px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #e8eaed;
+    }
+    .chrome-alert-body {
+      padding: 4px 20px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #bdc1c6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 300px;
+      overflow-y: auto;
+      position: relative;
+    }
+    .chrome-fold-marker {
+      display: block;
+      margin: 6px 0;
+      padding: 2px 6px;
+      border-top: 1px dashed #f59e0b;
+      color: #fbbf24;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: normal;
+    }
+    .chrome-cutoff-marker {
+      display: block;
+      margin: 6px 0 4px;
+      padding: 3px 7px;
+      background: rgba(239,68,68,0.22);
+      border: 1px solid #ef4444;
+      border-radius: 4px;
+      color: #fecaca;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: normal;
+    }
+    .chrome-truncated-tail {
+      color: #f87171;
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+    .chrome-alert-footer {
+      padding: 10px 20px 16px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .chrome-alert-ok {
+      background: #8ab4f8;
+      color: #202124;
+      border: none;
+      border-radius: 4px;
+      padding: 7px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: default;
+    }
   </style>
 </head>
 <body>
@@ -1270,6 +1566,20 @@
 
         <!-- ==================== TAB 1: ADD GAME ==================== -->
         <section class="tab-pane active" id="tab-add">
+          <div class="mode-switcher" role="tablist" aria-label="Add game mode">
+            <button type="button" class="mode-btn active" id="modeSingleBtn" data-add-mode="single">
+              <i class="fa-solid fa-gamepad"></i> Single Game
+            </button>
+            <button type="button" class="mode-btn" id="modeBulkBtn" data-add-mode="bulk">
+              <i class="fa-solid fa-layer-group"></i> Bulk Add
+            </button>
+            <button type="button" class="mode-btn" id="modeGithubBtn" data-add-mode="github">
+              <i class="fa-brands fa-github"></i> Import from GitHub Repo
+            </button>
+          </div>
+
+          <!-- ===== MODE: SINGLE GAME ===== -->
+          <div class="add-mode-view active" id="addSingleView">
           <div class="add-grid">
             <div>
               <!-- Step 1: Details -->
@@ -1327,6 +1637,7 @@
                 </div>
 
                 <div id="gameFilesWarnings" style="margin-top:12px;"></div>
+                <div id="brokenPathBox"></div>
 
                 <div class="file-summary" id="gameFileSummary" style="display:none;">
                   <div class="file-summary-top">
@@ -1358,10 +1669,39 @@
                 </div>
 
                 <div class="dropzone" id="iconDropzone" style="padding:16px;">
-                  <div class="dropzone-title"><i class="fa-solid fa-upload" style="color:var(--accent); margin-right:6px;"></i> Drop an image here or click to choose</div>
+                  <div class="dropzone-title"><i class="fa-solid fa-upload" style="color:var(--accent); margin-right:6px;"></i> Drop an image here, click to choose, or press <code class="inline-code">Cmd+V</code> / <code class="inline-code">Ctrl+V</code> to paste</div>
                   <div class="dropzone-sub" style="margin-bottom:8px;">PNG, WebP, JPG, GIF, or AVIF</div>
                   <button type="button" class="btn btn-sm" id="chooseIconBtn"><i class="fa-solid fa-image"></i> Choose Icon</button>
                   <input type="file" id="iconInput" accept="image/*" hidden>
+                </div>
+
+                <!-- Auto-detected icons from uploaded folder/.zip -->
+                <div class="detected-icons-wrap" id="detectedIconsWrap" style="display:none;">
+                  <div style="font-size:12.5px; font-weight:700; color:#ddd;">
+                    <i class="fa-solid fa-wand-magic-sparkles" style="color:var(--purple); margin-right:5px;"></i> Detected icon candidates in your game folder (click to use):
+                  </div>
+                  <div class="detected-icons-list" id="detectedIconsList"></div>
+                </div>
+
+                <!-- Interactive square crop & zoom preview -->
+                <div class="icon-cropper-wrap" id="iconCropperWrap" style="display:none;">
+                  <canvas id="iconCropCanvas" width="250" height="250" title="Drag to reposition, scroll to zoom"></canvas>
+                  <div class="cropper-controls">
+                    <div style="font-size:13.5px; font-weight:700; color:#fff;">
+                      <i class="fa-solid fa-crop-simple" style="color:var(--accent); margin-right:6px;"></i> Square Crop &amp; Zoom (250×250)
+                    </div>
+                    <div class="field-hint" style="margin:0;">Drag inside the square to position your icon, or use the slider / mouse wheel to zoom. Exported cleanly before upload.</div>
+                    <div>
+                      <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px;">
+                        <span>Zoom</span>
+                        <span class="mono" id="iconZoomVal">1.00×</span>
+                      </div>
+                      <input type="range" id="iconZoomSlider" min="1" max="3" step="0.02" value="1">
+                    </div>
+                    <div>
+                      <button type="button" class="btn btn-sm" id="resetCropBtn"><i class="fa-solid fa-arrows-to-circle"></i> Reset Crop</button>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="form-row" style="margin-top:14px; align-items:end; margin-bottom:0;">
@@ -1490,6 +1830,89 @@
               </div>
             </div>
           </div>
+          </div><!-- /#addSingleView -->
+
+          <!-- ===== MODE: BULK ADD ===== -->
+          <div class="add-mode-view" id="addBulkView">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title"><i class="fa-solid fa-layer-group" style="color:var(--accent)"></i> Bulk Add Multiple Games</h2>
+                  <p class="panel-sub">Drop multiple game folders and/or <code class="inline-code">.zip</code> files at once, tweak names/icons/tags, and publish everything in one atomic commit.</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-ghost" id="clearBulkQueueBtn" style="display:none;"><i class="fa-solid fa-trash"></i> Clear Queue</button>
+              </div>
+
+              <div class="dropzone" id="bulkDropzone">
+                <i class="fa-solid fa-boxes-stacked dz-icon"></i>
+                <div class="dropzone-title">Drag &amp; drop multiple game folders or .zip archives here</div>
+                <div class="dropzone-sub">Each folder or zip becomes one game entry with auto-detected <code class="inline-code">index.html</code> and icon candidates.</div>
+                <div class="dropzone-btns">
+                  <button type="button" class="btn btn-sm btn-primary" id="chooseBulkZipsBtn">
+                    <i class="fa-solid fa-file-zipper"></i> Choose Multiple .zip Files
+                  </button>
+                </div>
+                <input type="file" id="bulkZipInput" accept=".zip,application/zip" multiple hidden>
+              </div>
+
+              <div class="form-row" style="margin-top:14px; align-items:center;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="field-label" for="bulkPosition">Insert Position for All</label>
+                  <select id="bulkPosition">
+                    <option value="top" selected>Top (right after Game Request)</option>
+                    <option value="bottom">Bottom of directory</option>
+                    <option value="alpha">Alphabetical order</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom:0; display:flex; flex-direction:column; gap:7px; padding-top:16px;">
+                  <label class="inline-check">
+                    <input type="checkbox" id="bulkAutoFixPathsCheck" checked>
+                    <span>Auto-fix root-relative paths to relative for all games</span>
+                  </label>
+                  <label class="inline-check">
+                    <input type="checkbox" id="bulkChangelogCheck" checked>
+                    <span>Auto-append each game to the Update Log popup</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel" id="bulkQueuePanel" style="display:none;">
+              <div class="panel-header">
+                <h2 class="panel-title"><i class="fa-solid fa-list-check" style="color:var(--purple)"></i> Queued Games (<span id="bulkQueueCount">0</span>)</h2>
+                <button type="button" class="btn btn-primary" id="publishBulkBtn">
+                  <i class="fa-solid fa-rocket"></i> Publish All (<span id="publishBulkCount">0</span> Games) in 1 Commit
+                </button>
+              </div>
+              <div id="bulkQueueList"></div>
+            </div>
+            <input type="file" id="bulkRowIconInput" accept="image/*" hidden>
+          </div><!-- /#addBulkView -->
+
+          <!-- ===== MODE: GITHUB REPO IMPORT ===== -->
+          <div class="add-mode-view" id="addGithubView">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title"><i class="fa-brands fa-github" style="color:#fff"></i> Import Game From Public GitHub Repo</h2>
+                  <p class="panel-sub">Fetch a public repository (or subfolder) directly into the Single Game uploader — no manual download or unzipping needed.</p>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="ghImportUrl">GitHub Repository or Subfolder URL</label>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <input type="url" id="ghImportUrl" style="flex:1; min-width:260px;" placeholder="https://github.com/owner/repo  or  .../tree/main/subfolder">
+                  <button type="button" class="btn btn-primary" id="ghImportFetchBtn">
+                    <i class="fa-solid fa-cloud-arrow-down"></i> Fetch Repo Files
+                  </button>
+                </div>
+                <div class="field-hint">
+                  Supports <code class="inline-code">https://github.com/owner/repo</code>, <code class="inline-code">.../tree/branch</code>, and <code class="inline-code">.../tree/branch/sub/dir</code>. Automatically skips <code class="inline-code">.git/</code>, <code class="inline-code">node_modules/</code>, and <code class="inline-code">.github/</code>.
+                </div>
+              </div>
+              <div id="ghImportStatus" style="margin-top:12px;"></div>
+            </div>
+          </div><!-- /#addGithubView -->
         </section>
 
         <!-- ==================== TAB 2: MANAGE GAMES ==================== -->
@@ -1501,6 +1924,7 @@
                 <p class="panel-sub" id="manageSourceText">Load games from GitHub or local <code class="inline-code">index.html</code>.</p>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" id="clearNewBadgesBtn" title="Remove NEW badge from all games"><i class="fa-solid fa-broom"></i> Clear All NEW Badges</button>
                 <button type="button" class="btn btn-sm" id="refreshGamesBtn"><i class="fa-solid fa-rotate"></i> Reload</button>
                 <button type="button" class="btn btn-sm" id="exportManagedIndexBtn"><i class="fa-solid fa-download"></i> Export index.html</button>
               </div>
@@ -1526,14 +1950,15 @@
               <table class="games-table">
                 <thead>
                   <tr>
+                    <th style="width:34px;" title="Drag to reorder"></th>
                     <th style="width:58px;">Icon</th>
                     <th>Game &amp; Path</th>
                     <th>Tags / Badge</th>
-                    <th style="text-align:right; width:215px;">Actions</th>
+                    <th style="text-align:right; width:252px;">Actions</th>
                   </tr>
                 </thead>
                 <tbody id="manageGamesTbody">
-                  <tr><td colspan="4" style="text-align:center; padding:32px; color:var(--text-muted);">Loading game directory...</td></tr>
+                  <tr><td colspan="5" style="text-align:center; padding:32px; color:var(--text-muted);">Loading game directory...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1553,8 +1978,36 @@
                 <button type="button" class="btn btn-sm" id="reloadConfigBtn"><i class="fa-solid fa-rotate"></i> Reload</button>
               </div>
             </div>
-            <div class="form-group">
-              <textarea id="updateLogTextarea" rows="12" class="mono" placeholder="Update log text..."></textarea>
+            <div class="config-log-grid">
+              <div>
+                <div class="log-counters">
+                  <span class="counter-pill" id="logCharCounter"><i class="fa-solid fa-font"></i> 0 / 2,000 chars</span>
+                  <span class="counter-pill" id="logLineCounter"><i class="fa-solid fa-align-left"></i> 0 lines</span>
+                </div>
+                <div id="alertLimitWarning"></div>
+                <div class="form-group" style="margin-bottom:10px;">
+                  <textarea id="updateLogTextarea" rows="15" class="mono" placeholder="Update log text..."></textarea>
+                </div>
+                <label class="inline-check">
+                  <input type="checkbox" id="enforceAlertLimitCheck" checked>
+                  <span>Block saving if Update Log exceeds Chrome's 2,000-character <code class="inline-code">window.alert()</code> limit</span>
+                </label>
+              </div>
+              <div>
+                <div style="font-size:12.5px; font-weight:700; color:var(--text-muted); margin-bottom:8px;">
+                  <i class="fa-brands fa-chrome" style="margin-right:5px;"></i> Realistic Chrome Alert Preview
+                </div>
+                <div class="chrome-alert-box" id="chromeAlertPreview">
+                  <div class="chrome-alert-header" id="chromeAlertOrigin">poopygames says</div>
+                  <div class="chrome-alert-body" id="chromeAlertBody"></div>
+                  <div class="chrome-alert-footer">
+                    <span class="chrome-alert-ok">OK</span>
+                  </div>
+                </div>
+                <div class="field-hint" style="margin-top:8px;">
+                  Chrome truncates <code class="inline-code">window.alert()</code> dialogs past <b>2,000 characters</b> and clips/scrolls past roughly <b>22 visible lines</b>.
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1844,6 +2297,46 @@
     </div>
   </div>
 
+  <!-- ===== Replace Game Files Modal ===== -->
+  <div class="modal-overlay" id="replaceFilesModal">
+    <div class="modal-box" style="max-width:580px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-file-arrow-up" style="color:var(--accent)"></i> Replace Game Files</h3>
+        <button type="button" class="btn btn-icon btn-ghost" onclick="closeModal('replaceFilesModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p style="margin:0 0 12px; font-size:13.5px; color:#ddd; line-height:1.5;">
+        Upload new files for <b id="replaceGameName"></b> (<code class="inline-code" id="replaceTargetFolder">play/.../</code>) in one atomic commit.
+      </p>
+      <div class="dropzone" id="replaceDropzone" style="padding:18px;">
+        <i class="fa-solid fa-cloud-arrow-up dz-icon" style="font-size:24px;"></i>
+        <div class="dropzone-title">Drag &amp; drop updated folder or .zip file here</div>
+        <div class="dropzone-sub">Automatically skips junk files and unwraps a single top-level folder.</div>
+        <div class="dropzone-btns">
+          <button type="button" class="btn btn-sm btn-primary" id="replaceChooseFolderBtn"><i class="fa-solid fa-folder"></i> Choose Folder</button>
+          <button type="button" class="btn btn-sm" id="replaceChooseZipBtn"><i class="fa-solid fa-file-zipper"></i> Choose .zip</button>
+        </div>
+        <input type="file" id="replaceFolderInput" webkitdirectory directory multiple hidden>
+        <input type="file" id="replaceZipInput" accept=".zip,application/zip" hidden>
+      </div>
+      <div id="replaceFileSummary" class="file-summary" style="display:none;"></div>
+      <div id="replacePathBox"></div>
+      <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+        <label class="check-card checked" id="replaceCleanOldCard">
+          <input type="checkbox" id="replaceCleanOldCheck" checked>
+          <span>Delete old files in <code class="inline-code" id="replaceCleanFolderHint">play/.../</code> not present in this upload</span>
+        </label>
+        <label class="check-card" id="replaceFixedBadgeCard">
+          <input type="checkbox" id="replaceFixedBadgeCheck">
+          <span>Also add <span class="chip badge-chip"><i class="fa-solid fa-wrench"></i> FIXED</span> badge to this game in <code class="inline-code">index.html</code></span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" onclick="closeModal('replaceFilesModal')">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirmReplaceFilesBtn" disabled><i class="fa-solid fa-rocket"></i> Upload &amp; Replace Files</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ===== Progress Modal ===== -->
   <div class="modal-overlay" id="progressModal">
     <div class="modal-box" style="max-width:480px; text-align:center;">
@@ -2038,6 +2531,7 @@ export default {
       sessionPassword: sessionStorage.getItem(SESSION_PW_KEY) || "",
       disguised: false,
       currentTab: "add",
+      addMode: "single",
 
       // Add Game state
       gameFiles: [], // [{ path: "index.html", blob: Blob, size: number }]
@@ -2046,9 +2540,30 @@ export default {
       iconBlob: null, // Blob to upload (optimized or raw)
       rawIconFile: null,
       iconPreviewUrl: "",
+      detectedIconUrls: [],
+      pathIssues: [],
+      preFixBackup: null,
+      crop: {
+        img: null,
+        mime: "image/webp",
+        zoom: 1,
+        offsetX: 0,
+        offsetY: 0,
+        dragging: false,
+        startX: 0,
+        startY: 0,
+        startOffX: 0,
+        startOffY: 0,
+        timer: null,
+        active: false
+      },
       slugManuallyEdited: false,
       urlManuallyEdited: false,
       iconFilenameManuallyEdited: false,
+
+      // Bulk Add state
+      bulkQueue: [],
+      bulkIconEditIdx: -1,
 
       // Manage Games state
       rawIndexHtml: "",
@@ -2060,6 +2575,15 @@ export default {
       pendingDirty: false,
       editingIdx: -1,
       deletingIdx: -1,
+      dragFromIdx: -1,
+
+      // Replace Files state
+      replacingIdx: -1,
+      replaceTargetSlug: "",
+      replaceFiles: [],
+      replaceEntryPath: "",
+      replacePathIssues: [],
+      replacePreFixBackup: null,
 
       // Audit state
       lastAuditReport: null
@@ -2734,6 +3258,291 @@ export default {
       return files.map((f, i) => ({ ...f, path: splitPaths[i].join("/") }));
     }
 
+    // =========================================================================
+    // FEATURE 2: ROOT-RELATIVE PATH CHECKER & AUTO-FIXER
+    // =========================================================================
+    function getRelativePrefixForPath(filePath) {
+      const depth = (String(filePath || "").match(/\//g) || []).length;
+      return depth === 0 ? "./" : "../".repeat(depth);
+    }
+
+    function getKnownTopEntries(files) {
+      const set = new Set();
+      for (const f of files) {
+        const clean = String(f.path || "").replace(/^\/+/, "");
+        const first = clean.split("/")[0];
+        if (first) set.add(first.toLowerCase());
+      }
+      return set;
+    }
+
+    function findRootRelativeIssuesInText(text, filePath, knownTopEntries) {
+      const ext = (filePath.split(".").pop() || "").toLowerCase();
+      const issues = [];
+      const seen = new Set();
+
+      const addMatch = (rawPath) => {
+        const cleaned = rawPath.trim();
+        if (!cleaned || /^(\/|play\/|icons\/|https?:|data:|mailto:|tel:|#)/i.test(cleaned)) return;
+        const key = `${filePath}::/${cleaned}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        issues.push({ file: filePath, match: "/" + cleaned, fixed: getRelativePrefixForPath(filePath) + cleaned });
+      };
+
+      if (ext === "html" || ext === "htm") {
+        const htmlRe = /\b(?:src|href|poster|data-src)\s*=\s*(["'])\/(?!\/|play\/|icons\/|https?:)([^"']+)\1/gi;
+        let m;
+        while ((m = htmlRe.exec(text)) !== null) addMatch(m[2]);
+        const cssRe = /url\(\s*(["']?)\/(?!\/|play\/|icons\/|https?:)([^)"']+)\1\s*\)/gi;
+        while ((m = cssRe.exec(text)) !== null) addMatch(m[2]);
+      } else if (ext === "css") {
+        const cssRe = /url\(\s*(["']?)\/(?!\/|play\/|icons\/|https?:)([^)"']+)\1\s*\)/gi;
+        let m;
+        while ((m = cssRe.exec(text)) !== null) addMatch(m[2]);
+      } else if (ext === "js" || ext === "mjs") {
+        const jsRe = /(["'`])\/(?!\/|play\/|icons\/)([^"'`\s\\]+)\1/g;
+        let m;
+        while ((m = jsRe.exec(text)) !== null) {
+          const firstSeg = m[2].split(/[/?#]/)[0].toLowerCase();
+          if (knownTopEntries && knownTopEntries.has(firstSeg)) {
+            addMatch(m[2]);
+          }
+        }
+      }
+      return issues;
+    }
+
+    function rewriteRootRelativeText(text, filePath, knownTopEntries) {
+      const ext = (filePath.split(".").pop() || "").toLowerCase();
+      const prefix = getRelativePrefixForPath(filePath);
+      let out = text;
+
+      if (ext === "html" || ext === "htm") {
+        out = out.replace(
+          /(\b(?:src|href|poster|data-src)\s*=\s*(["']))\/(?!\/|play\/|icons\/|https?:)([^"']+)\2/gi,
+          (_, lead, q, rest) => `${lead}${prefix}${rest}${q}`
+        );
+        out = out.replace(
+          /(url\(\s*(["']?))\/(?!\/|play\/|icons\/|https?:)([^)"']+)\2(\s*\))/gi,
+          (_, lead, q, rest, tail) => `${lead}${prefix}${rest}${q}${tail}`
+        );
+      } else if (ext === "css") {
+        out = out.replace(
+          /(url\(\s*(["']?))\/(?!\/|play\/|icons\/|https?:)([^)"']+)\2(\s*\))/gi,
+          (_, lead, q, rest, tail) => `${lead}${prefix}${rest}${q}${tail}`
+        );
+      } else if (ext === "js" || ext === "mjs") {
+        out = out.replace(
+          /(["'`])\/(?!\/|play\/|icons\/)([^"'`\s\\]+)\1/g,
+          (full, q, rest) => {
+            const firstSeg = rest.split(/[/?#]/)[0].toLowerCase();
+            if (knownTopEntries && knownTopEntries.has(firstSeg)) {
+              return `${q}${prefix}${rest}${q}`;
+            }
+            return full;
+          }
+        );
+      }
+      return out;
+    }
+
+    async function readFileAsText(blob) {
+      if (blob && typeof blob.text === "function") return await blob.text();
+      return await new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result || ""));
+        r.onerror = () => reject(r.error || new Error("Read failed"));
+        r.readAsText(blob);
+      });
+    }
+
+    async function scanRootRelativePaths(files) {
+      const knownTop = getKnownTopEntries(files);
+      const issues = [];
+      for (const f of files) {
+        if (!/\.(html?|css|m?js)$/i.test(f.path)) continue;
+        if (f.size > 5 * 1024 * 1024) continue;
+        try {
+          const text = await readFileAsText(f.blob);
+          const found = findRootRelativeIssuesInText(text, f.path, knownTop);
+          issues.push(...found);
+        } catch (_) {}
+      }
+      return issues;
+    }
+
+    async function autoFixRootRelativePaths(files) {
+      const knownTop = getKnownTopEntries(files);
+      let changedFiles = 0;
+      const updatedFiles = [];
+      for (const f of files) {
+        if (!/\.(html?|css|m?js)$/i.test(f.path) || f.size > 5 * 1024 * 1024) {
+          updatedFiles.push(f);
+          continue;
+        }
+        try {
+          const text = await readFileAsText(f.blob);
+          const rewritten = rewriteRootRelativeText(text, f.path, knownTop);
+          if (rewritten !== text) {
+            const mime = f.blob && f.blob.type ? f.blob.type : "text/plain;charset=utf-8";
+            const newBlob = new Blob([rewritten], { type: mime });
+            updatedFiles.push({ path: f.path, blob: newBlob, size: newBlob.size });
+            changedFiles++;
+          } else {
+            updatedFiles.push(f);
+          }
+        } catch (_) {
+          updatedFiles.push(f);
+        }
+      }
+      return { files: updatedFiles, changedFiles };
+    }
+
+    function renderBrokenPathBox(containerEl, issues, hasBackup, onFix, onUndo) {
+      if (!containerEl) return;
+      if (!issues || issues.length === 0) {
+        if (hasBackup) {
+          containerEl.innerHTML = `<div class="banner banner-ok" style="margin-top:10px; margin-bottom:0; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+            <div style="display:flex; gap:10px; align-items:center;"><i class="fa-solid fa-circle-check"></i><span>All root-relative paths were rewritten to relative paths!</span></div>
+            <button type="button" class="btn btn-sm" data-undo-paths><i class="fa-solid fa-rotate-left"></i> Undo Auto-Fix</button>
+          </div>`;
+          const ub = containerEl.querySelector("[data-undo-paths]");
+          if (ub) ub.addEventListener("click", onUndo);
+        } else {
+          containerEl.innerHTML = "";
+        }
+        return;
+      }
+
+      const affectedFiles = new Set(issues.map(i => i.file)).size;
+      const previewList = issues.slice(0, 60).map(i =>
+        `<div><span style="color:#ccc;">${escapeHtml(i.file)}:</span> <code style="color:#fca5a5;">${escapeHtml(i.match)}</code> → <code style="color:#86efac;">${escapeHtml(i.fixed)}</code></div>`
+      ).join("") + (issues.length > 60 ? `<div style="color:#aaa;">...and ${issues.length - 60} more</div>` : "");
+
+      containerEl.innerHTML = `<div class="banner banner-warn" style="margin-top:10px; margin-bottom:0; flex-direction:column;">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px; width:100%; flex-wrap:wrap;">
+          <div style="display:flex; gap:10px; align-items:flex-start; flex:1; min-width:220px;">
+            <i class="fa-solid fa-link-slash"></i>
+            <div><b>Found ${issues.length} root-relative path${issues.length === 1 ? "" : "s"} in ${affectedFiles} file${affectedFiles === 1 ? "" : "s"}</b> that will likely 404 when hosted under <code class="inline-code">/play/&lt;slug&gt;/</code> on GitHub Pages.</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-warning" data-fix-paths><i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Fix Paths to Relative</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-toggle-paths>Details</button>
+          </div>
+        </div>
+        <div class="path-issue-list mono" style="display:none; width:100%;">${previewList}</div>
+      </div>`;
+
+      const fb = containerEl.querySelector("[data-fix-paths]");
+      if (fb) fb.addEventListener("click", onFix);
+      const tb = containerEl.querySelector("[data-toggle-paths]");
+      const list = containerEl.querySelector(".path-issue-list");
+      if (tb && list) tb.addEventListener("click", () => {
+        const shown = list.style.display === "block";
+        list.style.display = shown ? "none" : "block";
+        tb.textContent = shown ? "Details" : "Hide";
+      });
+    }
+
+    function refreshSingleBrokenPathUI() {
+      renderBrokenPathBox(
+        $("brokenPathBox"),
+        state.pathIssues,
+        Boolean(state.preFixBackup),
+        async () => {
+          state.preFixBackup = state.gameFiles.map(f => ({ ...f }));
+          const res = await autoFixRootRelativePaths(state.gameFiles);
+          state.gameFiles = res.files;
+          state.pathIssues = await scanRootRelativePaths(state.gameFiles);
+          renderGameFilesSummary();
+          refreshSingleBrokenPathUI();
+          showToast(`Auto-fixed paths in ${res.changedFiles} file${res.changedFiles === 1 ? "" : "s"}!`, "ok");
+        },
+        async () => {
+          if (!state.preFixBackup) return;
+          state.gameFiles = state.preFixBackup;
+          state.preFixBackup = null;
+          state.pathIssues = await scanRootRelativePaths(state.gameFiles);
+          renderGameFilesSummary();
+          refreshSingleBrokenPathUI();
+          showToast("Restored original game files.", "info");
+        }
+      );
+    }
+
+    // =========================================================================
+    // FEATURE 1C: AUTO-DETECT ICONS IN UPLOADED GAME FOLDER
+    // =========================================================================
+    function findIconCandidates(files) {
+      const scored = [];
+      for (const f of files) {
+        if (!/\.(png|webp|jpe?g|ico|gif|avif|svg)$/i.test(f.path)) continue;
+        if (f.size < 200 || f.size > 15 * 1024 * 1024) continue;
+        const base = f.path.split("/").pop().toLowerCase();
+        const depth = (f.path.match(/\//g) || []).length;
+        let score = 0;
+        if (/\b(icon|logo|cover|thumb|thumbnail|app-icon|apple-touch-icon)\b/i.test(base) || /^(icon|logo|cover|thumb)/i.test(base)) score += 100;
+        else if (/(icon|logo|cover|thumb|splash|tile|banner|poster)/i.test(base)) score += 70;
+        else if (/favicon/i.test(base)) score += 45;
+        else if (depth === 0) score += 20;
+        else continue;
+        if (/\.(png|webp|jpe?g)$/i.test(base)) score += 15;
+        if (depth === 0) score += 10;
+        else if (depth === 1) score += 5;
+        scored.push({ file: f, score });
+      }
+      scored.sort((a, b) => b.score - a.score || a.file.path.localeCompare(b.file.path));
+      return scored.slice(0, 8).map(s => s.file);
+    }
+
+    function clearDetectedIconUrls() {
+      for (const u of state.detectedIconUrls) URL.revokeObjectURL(u);
+      state.detectedIconUrls = [];
+    }
+
+    function renderDetectedIcons() {
+      clearDetectedIconUrls();
+      const wrap = $("detectedIconsWrap");
+      const list = $("detectedIconsList");
+      const candidates = findIconCandidates(state.gameFiles);
+      if (!candidates.length) {
+        wrap.style.display = "none";
+        list.innerHTML = "";
+        return;
+      }
+      wrap.style.display = "block";
+      list.innerHTML = "";
+      candidates.forEach(c => {
+        const url = URL.createObjectURL(c.blob);
+        state.detectedIconUrls.push(url);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "detected-icon-chip";
+        btn.title = c.path;
+        btn.innerHTML = `<img src="${escapeAttr(url)}" alt=""><span>${escapeHtml(c.path)}</span>`;
+        btn.addEventListener("click", () => {
+          const fname = c.path.split("/").pop();
+          const mime = c.blob.type || guessImageMime(fname);
+          const fObj = new File([c.blob], fname, { type: mime });
+          processSelectedIcon(fObj);
+          showToast(`Loaded "${fname}" into icon cropper!`, "ok");
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function guessImageMime(filename) {
+      const ext = (filename.split(".").pop() || "").toLowerCase();
+      if (ext === "webp") return "image/webp";
+      if (ext === "jpg" || ext === "jpeg") return "image/jpeg";
+      if (ext === "gif") return "image/gif";
+      if (ext === "avif") return "image/avif";
+      if (ext === "svg") return "image/svg+xml";
+      if (ext === "ico") return "image/x-icon";
+      return "image/png";
+    }
+
     function ingestGameFiles(rawFiles) {
       const cleaned = rawFiles
         .map(f => ({ ...f, path: f.path.replace(/\\/g, "/").replace(/^\/+/, "") }))
@@ -2741,6 +3550,8 @@ export default {
 
       const normalized = stripSingleRootFolder(cleaned).sort((a, b) => a.path.localeCompare(b.path));
       state.gameFiles = normalized;
+      state.preFixBackup = null;
+      state.pathIssues = [];
 
       const indexMatches = normalized
         .filter(f => /(^|\/)index\.html?$/i.test(f.path))
@@ -2757,8 +3568,21 @@ export default {
       state.selectedEntry = indexMatches[0] || "";
 
       renderGameFilesSummary();
+      renderDetectedIcons();
       syncLaunchPathFromSlugAndEntry();
       updateAddPreview();
+
+      // Run broken path scan asynchronously
+      if (normalized.length > 0) {
+        scanRootRelativePaths(normalized).then(issues => {
+          if (state.gameFiles === normalized) {
+            state.pathIssues = issues;
+            refreshSingleBrokenPathUI();
+          }
+        }).catch(() => {});
+      } else {
+        refreshSingleBrokenPathUI();
+      }
     }
 
     function syncLaunchPathFromSlugAndEntry() {
@@ -2975,7 +3799,11 @@ export default {
       state.gameFiles = [];
       state.indexCandidates = [];
       state.selectedEntry = "";
+      state.preFixBackup = null;
+      state.pathIssues = [];
       renderGameFilesSummary();
+      renderDetectedIcons();
+      refreshSingleBrokenPathUI();
       syncLaunchPathFromSlugAndEntry();
       updateAddPreview();
     });
@@ -2997,7 +3825,7 @@ export default {
     });
 
     // =========================================================================
-    // TAB 1: ICON OPTIMIZATION
+    // TAB 1: ICON OPTIMIZATION, PASTE (CMD+V / CTRL+V) & INTERACTIVE CROP/ZOOM
     // =========================================================================
     async function convertImageToWebP(file, maxSize = 512, quality = 0.88) {
       return new Promise((resolve, reject) => {
@@ -3029,37 +3857,230 @@ export default {
       });
     }
 
+    function loadImageElement(blob) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(blob);
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Could not decode image")); };
+        img.src = url;
+      });
+    }
+
+    function clampCropOffsets() {
+      const c = state.crop;
+      if (!c.img) return;
+      const size = 250;
+      const baseScale = Math.max(size / c.img.width, size / c.img.height);
+      const scale = baseScale * c.zoom;
+      const drawW = c.img.width * scale;
+      const drawH = c.img.height * scale;
+      const maxX = Math.max(0, (drawW - size) / 2);
+      const maxY = Math.max(0, (drawH - size) / 2);
+      c.offsetX = Math.max(-maxX, Math.min(maxX, c.offsetX));
+      c.offsetY = Math.max(-maxY, Math.min(maxY, c.offsetY));
+    }
+
+    function drawCropCanvas() {
+      const canvas = $("iconCropCanvas");
+      const c = state.crop;
+      if (!canvas || !c.img) return;
+      const ctx = canvas.getContext("2d");
+      const size = 250;
+      clampCropOffsets();
+      const baseScale = Math.max(size / c.img.width, size / c.img.height);
+      const scale = baseScale * c.zoom;
+      const drawW = c.img.width * scale;
+      const drawH = c.img.height * scale;
+      const x = (size - drawW) / 2 + c.offsetX;
+      const y = (size - drawH) / 2 + c.offsetY;
+      ctx.clearRect(0, 0, size, size);
+      ctx.drawImage(c.img, x, y, drawW, drawH);
+      $("iconZoomVal").textContent = `${c.zoom.toFixed(2)}×`;
+      $("iconZoomSlider").value = String(c.zoom);
+    }
+
+    function exportCroppedBlobNow() {
+      return new Promise(resolve => {
+        const c = state.crop;
+        if (!c.active || !c.img) { resolve(state.iconBlob); return; }
+        const optimize = $("optimizeWebpCheck").checked;
+        const mime = optimize ? "image/webp" : (c.mime || "image/png");
+        const viewSize = 250;
+        const minDim = Math.min(c.img.width, c.img.height);
+        const outSize = Math.min(512, Math.max(250, minDim));
+        const ratio = outSize / viewSize;
+        clampCropOffsets();
+        const baseScale = Math.max(viewSize / c.img.width, viewSize / c.img.height);
+        const scale = baseScale * c.zoom * ratio;
+        const drawW = c.img.width * scale;
+        const drawH = c.img.height * scale;
+        const x = (outSize - drawW) / 2 + c.offsetX * ratio;
+        const y = (outSize - drawH) / 2 + c.offsetY * ratio;
+
+        const off = document.createElement("canvas");
+        off.width = outSize;
+        off.height = outSize;
+        const ctx = off.getContext("2d");
+        ctx.drawImage(c.img, x, y, drawW, drawH);
+        off.toBlob(blob => {
+          if (blob) {
+            state.iconBlob = blob;
+            if (state.iconPreviewUrl) URL.revokeObjectURL(state.iconPreviewUrl);
+            state.iconPreviewUrl = URL.createObjectURL(blob);
+            const rawSize = state.rawIconFile ? state.rawIconFile.size : blob.size;
+            const note = optimize
+              ? ` (cropped ${outSize}×${outSize} WebP · ${formatBytes(rawSize)} → ${formatBytes(blob.size)})`
+              : ` (cropped ${outSize}×${outSize} · ${formatBytes(blob.size)})`;
+            $("iconSizeHint").textContent = `Ready: ${blob.type || mime}${note}`;
+            updateAddPreview();
+            resolve(blob);
+          } else {
+            resolve(state.iconBlob);
+          }
+        }, mime, 0.88);
+      });
+    }
+
+    function scheduleCropExport() {
+      if (state.crop.timer) clearTimeout(state.crop.timer);
+      state.crop.timer = setTimeout(() => {
+        state.crop.timer = null;
+        exportCroppedBlobNow();
+      }, 80);
+    }
+
+    async function flushPendingCrop() {
+      if (state.crop.timer) {
+        clearTimeout(state.crop.timer);
+        state.crop.timer = null;
+        await exportCroppedBlobNow();
+      }
+    }
+
+    function hideCropper() {
+      if (state.crop.timer) clearTimeout(state.crop.timer);
+      state.crop.timer = null;
+      state.crop.img = null;
+      state.crop.active = false;
+      $("iconCropperWrap").style.display = "none";
+    }
+
     async function processSelectedIcon(file) {
       if (!file) return;
       state.rawIconFile = file;
       const optimize = $("optimizeWebpCheck").checked;
-      const slug = $("addSlug").value.trim() || slugify($("addName").value) || slugify(file.name.replace(/\.[^.]+$/, ""));
-
-      let outBlob = file;
-      let ext = (file.name.split(".").pop() || "png").toLowerCase();
-      if (optimize && file.type !== "image/gif") {
-        try {
-          outBlob = await convertImageToWebP(file, 512, 0.88);
-          ext = "webp";
-        } catch (_) {
-          outBlob = file;
-        }
-      }
-      state.iconBlob = outBlob;
+      const fname = file.name || "pasted-icon.png";
+      const slug = $("addSlug").value.trim() || slugify($("addName").value) || slugify(fname.replace(/\.[^.]+$/, ""));
+      const rawExt = (fname.split(".").pop() || "png").toLowerCase();
+      const isGif = file.type === "image/gif" || rawExt === "gif";
+      const ext = (optimize && !isGif) ? "webp" : rawExt;
 
       if (!state.iconFilenameManuallyEdited) {
         $("addIconFilename").value = `${slug || "game-icon"}.${ext}`;
       }
-      if (state.iconPreviewUrl) URL.revokeObjectURL(state.iconPreviewUrl);
-      state.iconPreviewUrl = URL.createObjectURL(outBlob);
-
       $("clearIconBtn").style.display = "inline-flex";
-      const ratio = optimize && file.type !== "image/gif"
-        ? ` (optimized from ${formatBytes(file.size)} → ${formatBytes(outBlob.size)})`
-        : ` (${formatBytes(outBlob.size)})`;
-      $("iconSizeHint").textContent = `Ready: ${outBlob.type || ext}${ratio}`;
-      updateAddPreview();
+
+      if (isGif) {
+        hideCropper();
+        state.iconBlob = file;
+        if (state.iconPreviewUrl) URL.revokeObjectURL(state.iconPreviewUrl);
+        state.iconPreviewUrl = URL.createObjectURL(file);
+        $("iconSizeHint").textContent = `Ready: image/gif (${formatBytes(file.size)}) — animated GIFs skip cropper`;
+        updateAddPreview();
+        return;
+      }
+
+      try {
+        const img = await loadImageElement(file);
+        state.crop.img = img;
+        state.crop.mime = file.type || guessImageMime(fname);
+        state.crop.zoom = 1;
+        state.crop.offsetX = 0;
+        state.crop.offsetY = 0;
+        state.crop.active = true;
+        $("iconCropperWrap").style.display = "flex";
+        drawCropCanvas();
+        await exportCroppedBlobNow();
+      } catch (_) {
+        hideCropper();
+        let outBlob = file;
+        if (optimize) {
+          try { outBlob = await convertImageToWebP(file, 512, 0.88); } catch (__) {}
+        }
+        state.iconBlob = outBlob;
+        if (state.iconPreviewUrl) URL.revokeObjectURL(state.iconPreviewUrl);
+        state.iconPreviewUrl = URL.createObjectURL(outBlob);
+        $("iconSizeHint").textContent = `Ready: ${outBlob.type || ext} (${formatBytes(outBlob.size)})`;
+        updateAddPreview();
+      }
     }
+
+    // Wire cropper pointer / wheel / slider / reset controls
+    const cropCanvas = $("iconCropCanvas");
+    cropCanvas.addEventListener("pointerdown", e => {
+      if (!state.crop.active) return;
+      state.crop.dragging = true;
+      state.crop.startX = e.clientX;
+      state.crop.startY = e.clientY;
+      state.crop.startOffX = state.crop.offsetX;
+      state.crop.startOffY = state.crop.offsetY;
+      cropCanvas.classList.add("dragging");
+      cropCanvas.setPointerCapture(e.pointerId);
+    });
+    cropCanvas.addEventListener("pointermove", e => {
+      if (!state.crop.dragging) return;
+      state.crop.offsetX = state.crop.startOffX + (e.clientX - state.crop.startX);
+      state.crop.offsetY = state.crop.startOffY + (e.clientY - state.crop.startY);
+      drawCropCanvas();
+      scheduleCropExport();
+    });
+    ["pointerup", "pointercancel"].forEach(ev => cropCanvas.addEventListener(ev, () => {
+      if (!state.crop.dragging) return;
+      state.crop.dragging = false;
+      cropCanvas.classList.remove("dragging");
+      scheduleCropExport();
+    }));
+    cropCanvas.addEventListener("wheel", e => {
+      if (!state.crop.active) return;
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.08 : -0.08;
+      state.crop.zoom = Math.max(1, Math.min(3, +(state.crop.zoom + delta).toFixed(2)));
+      drawCropCanvas();
+      scheduleCropExport();
+    }, { passive: false });
+    $("iconZoomSlider").addEventListener("input", e => {
+      if (!state.crop.active) return;
+      state.crop.zoom = Number(e.target.value) || 1;
+      drawCropCanvas();
+      scheduleCropExport();
+    });
+    $("resetCropBtn").addEventListener("click", () => {
+      if (!state.crop.active) return;
+      state.crop.zoom = 1;
+      state.crop.offsetX = 0;
+      state.crop.offsetY = 0;
+      drawCropCanvas();
+      exportCroppedBlobNow();
+    });
+
+    // Clipboard Paste (Cmd+V / Ctrl+V) anywhere on Add Game tab
+    window.addEventListener("paste", e => {
+      if (state.currentTab !== "add" || state.addMode !== "single") return;
+      if (!$("lockScreen").classList.contains("hidden")) return;
+      if (document.querySelector(".modal-overlay.open")) return;
+      const items = Array.from((e.clipboardData && e.clipboardData.items) || []);
+      const imgItem = items.find(i => i.type && i.type.startsWith("image/"));
+      if (!imgItem) return;
+      const file = imgItem.getAsFile();
+      if (!file) return;
+      e.preventDefault();
+      const ext = (file.type.split("/")[1] || "png").replace("jpeg", "jpg");
+      const slug = $("addSlug").value.trim() || slugify($("addName").value) || "pasted-icon";
+      const named = new File([file], `${slug}.${ext}`, { type: file.type });
+      processSelectedIcon(named);
+      showToast("Pasted icon from clipboard! Drag or zoom to crop.", "ok");
+    });
 
     $("chooseIconBtn").addEventListener("click", e => { e.stopPropagation(); $("iconInput").click(); });
     $("iconDropzone").addEventListener("click", () => $("iconInput").click());
@@ -3071,12 +4092,19 @@ export default {
       $("optimizeWebpCard").classList.toggle("checked", $("optimizeWebpCheck").checked);
       if (state.rawIconFile) {
         state.iconFilenameManuallyEdited = false;
-        processSelectedIcon(state.rawIconFile);
+        const fname = state.rawIconFile.name || "game-icon.png";
+        const slug = $("addSlug").value.trim() || slugify($("addName").value) || "game-icon";
+        const isGif = state.rawIconFile.type === "image/gif";
+        const ext = ($("optimizeWebpCheck").checked && !isGif) ? "webp" : (fname.split(".").pop() || "png").toLowerCase();
+        $("addIconFilename").value = `${slug}.${ext}`;
+        if (state.crop.active) exportCroppedBlobNow();
+        else processSelectedIcon(state.rawIconFile);
       }
     });
     $("clearIconBtn").addEventListener("click", () => {
       state.rawIconFile = null;
       state.iconBlob = null;
+      hideCropper();
       if (state.iconPreviewUrl) URL.revokeObjectURL(state.iconPreviewUrl);
       state.iconPreviewUrl = "";
       $("iconSizeHint").textContent = "No icon selected yet.";
@@ -3257,6 +4285,7 @@ export default {
         return;
       }
       const g = getAddGameObject();
+      await flushPendingCrop();
       const zip = new JSZip();
       for (const f of state.gameFiles) {
         zip.file(`play/${g.slug}/${f.path}`, f.blob);
@@ -3309,6 +4338,7 @@ export default {
       openModal("progressModal");
       setProgress("Publishing Game...", `Preparing ${g.name}...`, 2);
       try {
+        await flushPendingCrop();
         const updatedHtml = await buildUpdatedIndexForAdd(g);
         const filesToCommit = [];
         for (const f of state.gameFiles) {
@@ -3354,15 +4384,433 @@ export default {
       state.gameFiles = [];
       state.indexCandidates = [];
       state.selectedEntry = "";
+      state.preFixBackup = null;
+      state.pathIssues = [];
       state.rawIconFile = null;
       state.iconBlob = null;
+      hideCropper();
       if (state.iconPreviewUrl) URL.revokeObjectURL(state.iconPreviewUrl);
       state.iconPreviewUrl = "";
       $("iconSizeHint").textContent = "No icon selected yet.";
       $("clearIconBtn").style.display = "none";
       renderGameFilesSummary();
+      renderDetectedIcons();
+      refreshSingleBrokenPathUI();
       updateAddPreview();
     }
+
+    // =========================================================================
+    // FEATURE 4: ADD GAME MODE SWITCHER, BULK ADD & GITHUB REPO IMPORT
+    // =========================================================================
+    function setAddMode(mode) {
+      state.addMode = mode;
+      document.querySelectorAll(".mode-btn[data-add-mode]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.addMode === mode);
+      });
+      $("addSingleView").classList.toggle("active", mode === "single");
+      $("addBulkView").classList.toggle("active", mode === "bulk");
+      $("addGithubView").classList.toggle("active", mode === "github");
+    }
+    document.querySelectorAll(".mode-btn[data-add-mode]").forEach(btn => {
+      btn.addEventListener("click", () => setAddMode(btn.dataset.addMode));
+    });
+
+    // ----- BULK ADD -----
+    async function addGameToBulkQueue(rawName, rawFiles) {
+      const cleaned = rawFiles
+        .map(f => ({ ...f, path: f.path.replace(/\\/g, "/").replace(/^\/+/, "") }))
+        .filter(f => !isJunkPath(f.path));
+      const normalized = stripSingleRootFolder(cleaned).sort((a, b) => a.path.localeCompare(b.path));
+      if (!normalized.length) return;
+
+      const name = String(rawName || "New Game").replace(/\.zip$/i, "").replace(/[-_]+/g, " ").trim();
+      const slug = slugify(name) || `game-${Date.now()}`;
+
+      const indexMatches = normalized.filter(f => /(^|\/)index\.html?$/i.test(f.path)).map(f => f.path);
+      indexMatches.sort((a, b) => (a.includes("/") ? 1 : 0) - (b.includes("/") ? 1 : 0) || a.length - b.length);
+      const entryPath = indexMatches[0] || "";
+      const launchPath = entryPath && entryPath.includes("/")
+        ? `/play/${slug}/${entryPath.replace(/\/[^/]+$/, "")}/`
+        : `/play/${slug}/`;
+
+      // Auto-detect best icon candidate
+      let iconBlob = null;
+      let iconPreviewUrl = "";
+      let iconFilename = `${slug}.webp`;
+      const iconCands = findIconCandidates(normalized);
+      if (iconCands.length > 0) {
+        const picked = iconCands[0];
+        const origName = picked.path.split("/").pop();
+        const isGif = /\.gif$/i.test(origName);
+        try {
+          iconBlob = isGif ? picked.blob : await convertImageToWebP(picked.blob, 512, 0.88);
+          iconFilename = `${slug}.${isGif ? "gif" : "webp"}`;
+        } catch (_) {
+          iconBlob = picked.blob;
+          iconFilename = `${slug}.${(origName.split(".").pop() || "png").toLowerCase()}`;
+        }
+        iconPreviewUrl = URL.createObjectURL(iconBlob);
+      }
+
+      const pathIssues = await scanRootRelativePaths(normalized);
+      state.bulkQueue.push({
+        uid: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        name,
+        slug,
+        files: normalized,
+        entryPath,
+        launchPath,
+        iconBlob,
+        iconPreviewUrl,
+        iconFilename,
+        tags: ["pop"],
+        badgeVal: "NEW|fa-solid fa-star",
+        pathIssuesCount: pathIssues.length
+      });
+    }
+
+    function renderBulkQueue() {
+      const q = state.bulkQueue;
+      $("bulkQueueCount").textContent = String(q.length);
+      $("publishBulkCount").textContent = String(q.length);
+      $("bulkQueuePanel").style.display = q.length ? "block" : "none";
+      $("clearBulkQueueBtn").style.display = q.length ? "inline-flex" : "none";
+      const list = $("bulkQueueList");
+      if (!q.length) { list.innerHTML = ""; return; }
+
+      list.innerHTML = q.map((item, idx) => {
+        const totalSize = item.files.reduce((s, f) => s + f.size, 0);
+        const tagCheck = (val, label) => `<label class="inline-check" style="font-size:12px;">
+          <input type="checkbox" ${item.tags.includes(val) ? "checked" : ""} onchange="window.__bulkToggleTag(${idx}, '${val}', this.checked)"> ${label}
+        </label>`;
+        return `<div class="bulk-queue-item">
+          <button type="button" class="bulk-thumb-btn" title="Click to change icon" onclick="window.__bulkPickIcon(${idx})">
+            ${item.iconPreviewUrl ? `<img src="${escapeAttr(item.iconPreviewUrl)}" alt="">` : `<i class="fa-regular fa-image"></i>`}
+          </button>
+          <div>
+            <div class="bulk-item-fields">
+              <input type="text" value="${escapeAttr(item.name)}" placeholder="Game Name" oninput="window.__bulkEdit(${idx}, 'name', this.value)">
+              <input type="text" value="${escapeAttr(item.slug)}" placeholder="Folder slug" oninput="window.__bulkEdit(${idx}, 'slug', this.value)">
+              <select onchange="window.__bulkEdit(${idx}, 'badgeVal', this.value)">
+                <option value="NEW|fa-solid fa-star" ${item.badgeVal === "NEW|fa-solid fa-star" ? "selected" : ""}>Badge: NEW</option>
+                <option value="none" ${item.badgeVal === "none" ? "selected" : ""}>Badge: None</option>
+                <option value="POPULAR|fa-solid fa-star" ${item.badgeVal === "POPULAR|fa-solid fa-star" ? "selected" : ""}>Badge: POPULAR</option>
+                <option value="2 Player|fa-solid fa-user" ${item.badgeVal === "2 Player|fa-solid fa-user" ? "selected" : ""}>Badge: 2 Player</option>
+                <option value="BAD|fa-solid fa-poop" ${item.badgeVal === "BAD|fa-solid fa-poop" ? "selected" : ""}>Badge: BAD</option>
+                <option value="FIXED|fa-solid fa-wrench" ${item.badgeVal === "FIXED|fa-solid fa-wrench" ? "selected" : ""}>Badge: FIXED</option>
+                <option value="BROKEN|fa-solid fa-link-slash" ${item.badgeVal === "BROKEN|fa-solid fa-link-slash" ? "selected" : ""}>Badge: BROKEN</option>
+              </select>
+            </div>
+            <div class="bulk-item-tags">
+              ${tagCheck("pop", "pop")}
+              ${tagCheck("two", "two")}
+              ${tagCheck("stream", "stream")}
+              ${tagCheck("bad", "bad")}
+              <span style="font-size:11.5px; color:var(--text-muted); margin-left:auto;">
+                ${item.files.length} files · ${formatBytes(totalSize)}
+                ${item.pathIssuesCount > 0 ? `· <span style="color:#fbbf24;">${item.pathIssuesCount} root-rel path${item.pathIssuesCount === 1 ? "" : "s"}</span>` : ""}
+              </span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-icon btn-sm btn-danger" title="Remove" onclick="window.__bulkRemove(${idx})"><i class="fa-solid fa-xmark"></i></button>
+        </div>`;
+      }).join("");
+    }
+
+    window.__bulkEdit = (idx, field, val) => {
+      const item = state.bulkQueue[idx];
+      if (!item) return;
+      item[field] = val;
+      if (field === "slug") {
+        const s = slugify(val) || item.slug;
+        item.launchPath = item.entryPath && item.entryPath.includes("/")
+          ? `/play/${s}/${item.entryPath.replace(/\/[^/]+$/, "")}/`
+          : `/play/${s}/`;
+        const ext = (item.iconFilename.split(".").pop() || "webp").toLowerCase();
+        item.iconFilename = `${s}.${ext}`;
+      }
+    };
+    window.__bulkToggleTag = (idx, tag, checked) => {
+      const item = state.bulkQueue[idx];
+      if (!item) return;
+      const set = new Set(item.tags);
+      if (checked) set.add(tag); else set.delete(tag);
+      item.tags = [...set];
+    };
+    window.__bulkRemove = idx => {
+      const item = state.bulkQueue[idx];
+      if (item && item.iconPreviewUrl) URL.revokeObjectURL(item.iconPreviewUrl);
+      state.bulkQueue.splice(idx, 1);
+      renderBulkQueue();
+    };
+    window.__bulkPickIcon = idx => {
+      state.bulkIconEditIdx = idx;
+      $("bulkRowIconInput").click();
+    };
+    $("bulkRowIconInput").addEventListener("change", async e => {
+      const file = e.target.files && e.target.files[0];
+      const item = state.bulkQueue[state.bulkIconEditIdx];
+      if (!file || !item) return;
+      const isGif = file.type === "image/gif";
+      try {
+        item.iconBlob = isGif ? file : await convertImageToWebP(file, 512, 0.88);
+        item.iconFilename = `${item.slug}.${isGif ? "gif" : "webp"}`;
+      } catch (_) {
+        item.iconBlob = file;
+      }
+      if (item.iconPreviewUrl) URL.revokeObjectURL(item.iconPreviewUrl);
+      item.iconPreviewUrl = URL.createObjectURL(item.iconBlob);
+      renderBulkQueue();
+      e.target.value = "";
+    });
+
+    async function handleBulkZips(files) {
+      if (typeof JSZip === "undefined") { showToast("JSZip library unavailable.", "err"); return; }
+      for (const file of files) {
+        if (!/\.zip$/i.test(file.name)) continue;
+        showToast(`Extracting ${file.name}...`, "info", 1500);
+        const zip = await JSZip.loadAsync(file);
+        const out = [];
+        for (const z of Object.values(zip.files).filter(x => !x.dir)) {
+          if (isJunkPath(z.name)) continue;
+          const blob = await z.async("blob");
+          out.push({ path: z.name, blob, size: blob.size });
+        }
+        await addGameToBulkQueue(file.name, out);
+      }
+      renderBulkQueue();
+    }
+
+    $("chooseBulkZipsBtn").addEventListener("click", e => { e.stopPropagation(); $("bulkZipInput").click(); });
+    $("bulkDropzone").addEventListener("click", () => $("bulkZipInput").click());
+    $("bulkZipInput").addEventListener("change", async e => {
+      const files = Array.from(e.target.files || []);
+      if (files.length) {
+        try { await handleBulkZips(files); showToast(`Queued ${files.length} zip file(s)!`, "ok"); }
+        catch (err) { showToast(`Bulk zip error: ${err.message}`, "err"); }
+      }
+      e.target.value = "";
+    });
+
+    const bdz = $("bulkDropzone");
+    ["dragenter", "dragover"].forEach(ev => bdz.addEventListener(ev, e => {
+      e.preventDefault(); e.stopPropagation(); bdz.classList.add("dragover");
+    }));
+    ["dragleave", "drop"].forEach(ev => bdz.addEventListener(ev, e => {
+      e.preventDefault(); e.stopPropagation(); bdz.classList.remove("dragover");
+    }));
+    bdz.addEventListener("drop", async e => {
+      const items = Array.from(e.dataTransfer.items || []);
+      const files = Array.from(e.dataTransfer.files || []);
+      const zips = files.filter(f => /\.zip$/i.test(f.name));
+      try {
+        let added = 0;
+        if (zips.length) {
+          await handleBulkZips(zips);
+          added += zips.length;
+        }
+        for (const item of items) {
+          if (item.webkitGetAsEntry) {
+            const entry = item.webkitGetAsEntry();
+            if (entry && entry.isDirectory) {
+              const collected = await traverseEntry(entry, "");
+              await addGameToBulkQueue(entry.name, collected);
+              added++;
+            }
+          }
+        }
+        renderBulkQueue();
+        if (added) showToast(`Added ${added} game${added === 1 ? "" : "s"} to bulk queue!`, "ok");
+      } catch (err) {
+        showToast(`Bulk drop error: ${err.message}`, "err");
+      }
+    });
+
+    $("clearBulkQueueBtn").addEventListener("click", () => {
+      for (const it of state.bulkQueue) if (it.iconPreviewUrl) URL.revokeObjectURL(it.iconPreviewUrl);
+      state.bulkQueue = [];
+      renderBulkQueue();
+    });
+
+    $("publishBulkBtn").addEventListener("click", async () => {
+      const queue = state.bulkQueue;
+      if (!queue.length) return;
+      if (!hasGitHubAuth()) {
+        showToast("Connect GitHub in Settings & Setup first.", "warn");
+        switchTab("settings");
+        return;
+      }
+      const totalFiles = queue.reduce((s, q) => s + q.files.length + (q.iconBlob ? 1 : 0), 0);
+      if (!confirm(`Publish ${queue.length} games (${totalFiles} files + index.html) to ${state.settings.owner}/${state.settings.repo} in ONE commit?`)) return;
+
+      openModal("progressModal");
+      setProgress("Bulk Publishing...", `Preparing ${queue.length} games...`, 2);
+      try {
+        const autoFix = $("bulkAutoFixPathsCheck").checked;
+        const updateLog = $("bulkChangelogCheck").checked;
+        const pos = $("bulkPosition").value;
+        const baseHtml = await fetchIndexHtml();
+        const parsed = parseIndexHtml(baseHtml);
+        let gamesList = parsed.games.slice();
+        const filesToCommit = [];
+        const namesAdded = [];
+
+        for (let i = 0; i < queue.length; i++) {
+          const item = queue[i];
+          const slug = slugify(item.slug) || slugify(item.name) || `game-${i + 1}`;
+          let gameFiles = item.files;
+          if (autoFix) {
+            const fixed = await autoFixRootRelativePaths(gameFiles);
+            gameFiles = fixed.files;
+          }
+          for (const f of gameFiles) {
+            filesToCommit.push({ path: `play/${slug}/${f.path}`, content: f.blob });
+          }
+          if (item.iconBlob) {
+            filesToCommit.push({ path: `icons/${item.iconFilename}`, content: item.iconBlob });
+          }
+          let badge = null;
+          if (item.badgeVal && item.badgeVal !== "none") {
+            const [text, icon] = item.badgeVal.split("|");
+            badge = { text, icon };
+          }
+          const gameObj = {
+            id: item.name,
+            name: item.name,
+            path: item.launchPath,
+            icon: `./icons/${item.iconFilename}`,
+            tags: item.tags,
+            badge,
+            dirty: true
+          };
+          gamesList = insertGameIntoList(gamesList, gameObj, pos);
+          namesAdded.push(item.name);
+        }
+
+        let updatedHtml = serializeGamesIntoHtml(parsed, gamesList, false);
+        if (updateLog) {
+          for (const n of namesAdded) updatedHtml = appendGameToChangelog(updatedHtml, n);
+        }
+        filesToCommit.push({ path: "index.html", content: updatedHtml });
+
+        const commit = await atomicCommit({
+          files: filesToCommit,
+          message: `Bulk add ${queue.length} games: ${namesAdded.slice(0, 4).join(", ")}${namesAdded.length > 4 ? "..." : ""}`,
+          onProgress: (sub, pct, detail) => setProgress(`Bulk Publishing (${queue.length} games)...`, sub, pct, detail)
+        });
+        setTimeout(() => closeModal("progressModal"), 600);
+        showToast(`Published ${queue.length} games! Commit ${commit.sha.slice(0, 7)}.`, "ok", 6500);
+
+        for (const it of state.bulkQueue) if (it.iconPreviewUrl) URL.revokeObjectURL(it.iconPreviewUrl);
+        state.bulkQueue = [];
+        renderBulkQueue();
+        state.rawIndexHtml = updatedHtml;
+        state.parsedDoc = parseIndexHtml(updatedHtml);
+        state.gamesWorking = state.parsedDoc.games.map(x => ({ ...x }));
+        renderManageGames();
+        pollPagesBuildOnceLater();
+      } catch (err) {
+        closeModal("progressModal");
+        showToast(`Bulk publish failed: ${err.message}`, "err", 7000);
+      }
+    });
+
+    // ----- GITHUB REPO IMPORT -----
+    function parseGitHubRepoUrl(rawUrl) {
+      const m = String(rawUrl || "").trim().match(/^https?:\/\/github\.com\/([^/\s]+)\/([^/\s#?]+)(?:\/tree\/([^/\s#?]+)(?:\/([^#?]+))?)?/i);
+      if (!m) return null;
+      return {
+        owner: m[1],
+        repo: m[2].replace(/\.git$/i, ""),
+        branch: m[3] || "",
+        subpath: (m[4] || "").replace(/^\/+|\/+$/g, "")
+      };
+    }
+
+    async function fetchPublicGitHubJson(url) {
+      const headers = { Accept: "application/vnd.github+json" };
+      if (!state.settings.proxyUrl && state.settings.token) {
+        const resAuth = await fetch(url, { headers: { ...headers, Authorization: `Bearer ${state.settings.token}` } });
+        if (resAuth.ok) return await resAuth.json();
+        if (resAuth.status !== 401 && resAuth.status !== 403) {
+          throw new Error(`GitHub API ${resAuth.status}`);
+        }
+      }
+      const res = await fetch(url, { headers });
+      if (!res.ok) throw new Error(`GitHub API ${res.status} — make sure the repo is public`);
+      return await res.json();
+    }
+
+    $("ghImportFetchBtn").addEventListener("click", async () => {
+      const rawUrl = $("ghImportUrl").value.trim();
+      const statusBox = $("ghImportStatus");
+      const info = parseGitHubRepoUrl(rawUrl);
+      if (!info) {
+        statusBox.innerHTML = `<div class="banner banner-err"><i class="fa-solid fa-circle-xmark"></i><div>Please enter a valid GitHub URL like <code class="inline-code">https://github.com/owner/repo</code> or <code class="inline-code">.../tree/main/subfolder</code>.</div></div>`;
+        return;
+      }
+
+      statusBox.innerHTML = `<div class="banner banner-info"><i class="fa-solid fa-spinner fa-spin"></i><div>Reading repository tree for <b>${escapeHtml(info.owner)}/${escapeHtml(info.repo)}</b>...</div></div>`;
+      try {
+        let branch = info.branch;
+        if (!branch) {
+          const meta = await fetchPublicGitHubJson(`https://api.github.com/repos/${info.owner}/${info.repo}`);
+          branch = meta.default_branch || "main";
+        }
+        const treeRes = await fetchPublicGitHubJson(`https://api.github.com/repos/${info.owner}/${info.repo}/git/trees/${encodeURIComponent(branch)}?recursive=1`);
+        const prefix = info.subpath ? `${info.subpath}/` : "";
+        const blobs = (treeRes.tree || []).filter(item => {
+          if (item.type !== "blob") return false;
+          if (prefix && !item.path.startsWith(prefix)) return false;
+          const rel = prefix ? item.path.slice(prefix.length) : item.path;
+          if (!rel || isJunkPath(rel)) return false;
+          if (/^(node_modules|\.github)\//i.test(rel)) return false;
+          return true;
+        });
+
+        if (!blobs.length) {
+          statusBox.innerHTML = `<div class="banner banner-warn"><i class="fa-solid fa-triangle-exclamation"></i><div>No files found${info.subpath ? ` under <code>${escapeHtml(info.subpath)}</code>` : ""}. Check the URL and branch name.</div></div>`;
+          return;
+        }
+
+        openModal("progressModal");
+        setProgress("Importing from GitHub...", `Downloading 0/${blobs.length} files...`, 5, `${info.owner}/${info.repo}@${branch}`);
+
+        const downloaded = [];
+        let done = 0;
+        const queue = blobs.slice();
+        const workers = Array.from({ length: Math.min(6, blobs.length) }, async () => {
+          while (queue.length > 0) {
+            const item = queue.shift();
+            if (!item) break;
+            const rawFileUrl = `https://raw.githubusercontent.com/${info.owner}/${info.repo}/${encodeURIComponent(branch)}/${item.path.split("/").map(encodeURIComponent).join("/")}`;
+            const res = await fetch(rawFileUrl);
+            if (!res.ok) throw new Error(`Failed to download ${item.path} (${res.status})`);
+            const blob = await res.blob();
+            const relPath = prefix ? item.path.slice(prefix.length) : item.path;
+            downloaded.push({ path: relPath, blob, size: blob.size });
+            done++;
+            setProgress("Importing from GitHub...", `Downloading ${done}/${blobs.length} files...`, 5 + Math.round((done / blobs.length) * 90), relPath);
+          }
+        });
+        await Promise.all(workers);
+        closeModal("progressModal");
+
+        const suggestedName = (info.subpath ? info.subpath.split("/").pop() : info.repo).replace(/[-_]+/g, " ");
+        state.slugManuallyEdited = false;
+        state.urlManuallyEdited = false;
+        state.iconFilenameManuallyEdited = false;
+        $("addName").value = suggestedName;
+        $("addName").dispatchEvent(new Event("input"));
+        ingestGameFiles(downloaded);
+        setAddMode("single");
+        statusBox.innerHTML = "";
+        showToast(`Imported ${downloaded.length} files from ${info.owner}/${info.repo}! Review icon & tags, then click Publish.`, "ok", 6000);
+      } catch (err) {
+        closeModal("progressModal");
+        statusBox.innerHTML = `<div class="banner banner-err"><i class="fa-solid fa-circle-xmark"></i><div>Import failed: ${escapeHtml(err.message)}</div></div>`;
+      }
+    });
 
     // =========================================================================
     // TAB 2: MANAGE GAMES
@@ -3429,9 +4877,11 @@ export default {
       $("navGameCount").textContent = String(state.gamesWorking.length);
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:28px; color:var(--text-muted);">No matching games found.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:28px; color:var(--text-muted);">No matching games found.</td></tr>`;
         return;
       }
+
+      const canDrag = q === "" && tag === "all";
 
       tbody.innerHTML = filtered.map(({ g, idx }) => {
         const iconSrc = g.pendingIconPreview || (g.icon || "").replace(/^\.\//, "");
@@ -3443,9 +4893,15 @@ export default {
           ? `<span class="chip unclosed" title="Original line in index.html is missing &lt;/a&gt;">unclosed &lt;a&gt;</span>`
           : "";
         const pathLabel = g.href || g.path || "";
+        const isPlayFolder = /^\/?play\/[^/]+\//i.test(g.path || "");
 
         return `
-          <tr class="${g.dirty ? "dirty-row" : ""}">
+          <tr class="${g.dirty ? "dirty-row" : ""}" data-game-idx="${idx}" draggable="${canDrag ? "true" : "false"}">
+            <td style="text-align:center; padding:6px;">
+              <span class="drag-handle ${canDrag ? "" : "disabled"}" title="${canDrag ? "Drag to reorder" : "Clear search & filter to drag-reorder"}">
+                <i class="fa-solid fa-grip-vertical"></i>
+              </span>
+            </td>
             <td>
               <img class="game-thumb" src="${escapeAttr(iconSrc)}" alt="" loading="lazy" onerror="this.style.opacity='0.2'">
             </td>
@@ -3460,6 +4916,7 @@ export default {
                 <button type="button" class="btn btn-icon btn-sm" title="Move Up" onclick="window.__pgAction('up', ${idx})" ${idx === 0 ? "disabled" : ""}><i class="fa-solid fa-arrow-up"></i></button>
                 <button type="button" class="btn btn-icon btn-sm" title="Move Down" onclick="window.__pgAction('down', ${idx})" ${idx === state.gamesWorking.length - 1 ? "disabled" : ""}><i class="fa-solid fa-arrow-down"></i></button>
                 <a class="btn btn-icon btn-sm" title="Test Game" href="${escapeAttr(resolvePreviewUrl(pathLabel))}" target="_blank" rel="noopener"><i class="fa-solid fa-play"></i></a>
+                <button type="button" class="btn btn-icon btn-sm" title="Replace Game Files" onclick="window.__pgAction('replace', ${idx})" ${isPlayFolder ? "" : "disabled"}><i class="fa-solid fa-file-arrow-up"></i></button>
                 <button type="button" class="btn btn-icon btn-sm" title="Edit" onclick="window.__pgAction('edit', ${idx})"><i class="fa-solid fa-pen"></i></button>
                 <button type="button" class="btn btn-icon btn-sm btn-danger" title="Delete" onclick="window.__pgAction('delete', ${idx})"><i class="fa-solid fa-trash"></i></button>
               </div>
@@ -3467,6 +4924,52 @@ export default {
           </tr>
         `;
       }).join("");
+
+      if (canDrag) wireManageDragAndDrop();
+    }
+
+    function wireManageDragAndDrop() {
+      const rows = $("manageGamesTbody").querySelectorAll("tr[data-game-idx]");
+      rows.forEach(row => {
+        row.addEventListener("dragstart", e => {
+          state.dragFromIdx = Number(row.dataset.gameIdx);
+          row.classList.add("dragging-row");
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", String(state.dragFromIdx));
+        });
+        row.addEventListener("dragover", e => {
+          e.preventDefault();
+          const targetIdx = Number(row.dataset.gameIdx);
+          if (targetIdx === state.dragFromIdx) return;
+          const rect = row.getBoundingClientRect();
+          const after = e.clientY > rect.top + rect.height / 2;
+          row.classList.toggle("drag-over-top", !after);
+          row.classList.toggle("drag-over-bottom", after);
+        });
+        row.addEventListener("dragleave", () => {
+          row.classList.remove("drag-over-top", "drag-over-bottom");
+        });
+        row.addEventListener("drop", e => {
+          e.preventDefault();
+          row.classList.remove("drag-over-top", "drag-over-bottom");
+          const fromIdx = state.dragFromIdx;
+          const toIdx = Number(row.dataset.gameIdx);
+          if (fromIdx < 0 || toIdx < 0 || fromIdx === toIdx) return;
+          const rect = row.getBoundingClientRect();
+          const after = e.clientY > rect.top + rect.height / 2;
+          const [moved] = state.gamesWorking.splice(fromIdx, 1);
+          let insertAt = toIdx + (after ? 1 : 0);
+          if (fromIdx < insertAt) insertAt--;
+          state.gamesWorking.splice(insertAt, 0, moved);
+          state.dragFromIdx = -1;
+          markPendingDirty();
+          renderManageGames();
+        });
+        row.addEventListener("dragend", () => {
+          state.dragFromIdx = -1;
+          rows.forEach(r => r.classList.remove("dragging-row", "drag-over-top", "drag-over-bottom"));
+        });
+      });
     }
 
     let editReplacementBlob = null;
@@ -3488,6 +4991,26 @@ export default {
         [state.gamesWorking[idx], state.gamesWorking[idx + 1]] = [state.gamesWorking[idx + 1], state.gamesWorking[idx]];
         markPendingDirty();
         renderManageGames();
+      } else if (action === "replace") {
+        const m = (g.path || "").match(/^\/?play\/([^/]+)\//i);
+        if (!m) { showToast("Only /play/<slug>/ games can replace files.", "warn"); return; }
+        state.replacingIdx = idx;
+        state.replaceTargetSlug = m[1];
+        state.replaceFiles = [];
+        state.replaceEntryPath = "";
+        state.replacePathIssues = [];
+        state.replacePreFixBackup = null;
+        $("replaceGameName").textContent = g.name;
+        $("replaceTargetFolder").textContent = `play/${m[1]}/`;
+        $("replaceCleanFolderHint").textContent = `play/${m[1]}/`;
+        $("replaceCleanOldCheck").checked = true;
+        $("replaceCleanOldCard").classList.add("checked");
+        $("replaceFixedBadgeCheck").checked = false;
+        $("replaceFixedBadgeCard").classList.remove("checked");
+        $("replaceFileSummary").style.display = "none";
+        $("replacePathBox").innerHTML = "";
+        $("confirmReplaceFilesBtn").disabled = true;
+        openModal("replaceFilesModal");
       } else if (action === "edit") {
         state.editingIdx = idx;
         editReplacementBlob = null;
@@ -3672,6 +5195,225 @@ export default {
       }
     });
 
+    $("clearNewBadgesBtn").addEventListener("click", () => {
+      let cleared = 0;
+      for (const g of state.gamesWorking) {
+        if (g.badge && String(g.badge.text || "").trim().toUpperCase() === "NEW") {
+          g.badge = null;
+          g.dirty = true;
+          g.unclosed = false;
+          cleared++;
+        }
+      }
+      if (cleared === 0) {
+        showToast("No games currently have a NEW badge.", "info");
+        return;
+      }
+      markPendingDirty();
+      renderManageGames();
+      showToast(`Cleared ${cleared} NEW badge${cleared === 1 ? "" : "s"}! Click Save Pending Changes to commit.`, "ok");
+    });
+
+    // ----- FEATURE 3: REPLACE EXISTING GAME FILES -----
+    function refreshReplaceBrokenPathUI() {
+      renderBrokenPathBox(
+        $("replacePathBox"),
+        state.replacePathIssues,
+        Boolean(state.replacePreFixBackup),
+        async () => {
+          state.replacePreFixBackup = state.replaceFiles.map(f => ({ ...f }));
+          const res = await autoFixRootRelativePaths(state.replaceFiles);
+          state.replaceFiles = res.files;
+          state.replacePathIssues = await scanRootRelativePaths(state.replaceFiles);
+          refreshReplaceBrokenPathUI();
+          showToast(`Auto-fixed paths in ${res.changedFiles} file${res.changedFiles === 1 ? "" : "s"}!`, "ok");
+        },
+        async () => {
+          if (!state.replacePreFixBackup) return;
+          state.replaceFiles = state.replacePreFixBackup;
+          state.replacePreFixBackup = null;
+          state.replacePathIssues = await scanRootRelativePaths(state.replaceFiles);
+          refreshReplaceBrokenPathUI();
+          showToast("Restored original replacement files.", "info");
+        }
+      );
+    }
+
+    function ingestReplaceFiles(rawFiles) {
+      const cleaned = rawFiles
+        .map(f => ({ ...f, path: f.path.replace(/\\/g, "/").replace(/^\/+/, "") }))
+        .filter(f => !isJunkPath(f.path));
+      const normalized = stripSingleRootFolder(cleaned).sort((a, b) => a.path.localeCompare(b.path));
+      state.replaceFiles = normalized;
+      state.replacePreFixBackup = null;
+      state.replacePathIssues = [];
+
+      const indexMatches = normalized.filter(f => /(^|\/)index\.html?$/i.test(f.path)).map(f => f.path);
+      indexMatches.sort((a, b) => (a.includes("/") ? 1 : 0) - (b.includes("/") ? 1 : 0) || a.length - b.length);
+      state.replaceEntryPath = indexMatches[0] || "";
+
+      const summary = $("replaceFileSummary");
+      if (!normalized.length) {
+        summary.style.display = "none";
+        $("confirmReplaceFilesBtn").disabled = true;
+        $("replacePathBox").innerHTML = "";
+        return;
+      }
+      const totalBytes = normalized.reduce((s, f) => s + f.size, 0);
+      summary.style.display = "block";
+      summary.innerHTML = `<b>${normalized.length} file${normalized.length === 1 ? "" : "s"}</b> · ${formatBytes(totalBytes)}` +
+        (state.replaceEntryPath ? ` · Entry: <code class="inline-code">${escapeHtml(state.replaceEntryPath)}</code>` : ` · <span style="color:#fbbf24;">No index.html detected</span>`);
+      $("confirmReplaceFilesBtn").disabled = false;
+
+      scanRootRelativePaths(normalized).then(issues => {
+        if (state.replaceFiles === normalized) {
+          state.replacePathIssues = issues;
+          refreshReplaceBrokenPathUI();
+        }
+      }).catch(() => {});
+    }
+
+    $("replaceCleanOldCheck").addEventListener("change", () => $("replaceCleanOldCard").classList.toggle("checked", $("replaceCleanOldCheck").checked));
+    $("replaceFixedBadgeCheck").addEventListener("change", () => $("replaceFixedBadgeCard").classList.toggle("checked", $("replaceFixedBadgeCheck").checked));
+    $("replaceChooseFolderBtn").addEventListener("click", e => { e.stopPropagation(); $("replaceFolderInput").click(); });
+    $("replaceChooseZipBtn").addEventListener("click", e => { e.stopPropagation(); $("replaceZipInput").click(); });
+    $("replaceDropzone").addEventListener("click", () => $("replaceFolderInput").click());
+
+    $("replaceFolderInput").addEventListener("change", e => {
+      const files = Array.from(e.target.files || []);
+      if (files.length) ingestReplaceFiles(files.map(f => ({ path: f.webkitRelativePath || f.name, blob: f, size: f.size })));
+      e.target.value = "";
+    });
+    $("replaceZipInput").addEventListener("change", async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const zip = await JSZip.loadAsync(file);
+        const out = [];
+        for (const z of Object.values(zip.files).filter(x => !x.dir)) {
+          if (isJunkPath(z.name)) continue;
+          const blob = await z.async("blob");
+          out.push({ path: z.name, blob, size: blob.size });
+        }
+        ingestReplaceFiles(out);
+      } catch (err) {
+        showToast(`Zip error: ${err.message}`, "err");
+      }
+      e.target.value = "";
+    });
+
+    const rdz = $("replaceDropzone");
+    ["dragenter", "dragover"].forEach(ev => rdz.addEventListener(ev, e => {
+      e.preventDefault(); e.stopPropagation(); rdz.classList.add("dragover");
+    }));
+    ["dragleave", "drop"].forEach(ev => rdz.addEventListener(ev, e => {
+      e.preventDefault(); e.stopPropagation(); rdz.classList.remove("dragover");
+    }));
+    rdz.addEventListener("drop", async e => {
+      const items = Array.from(e.dataTransfer.items || []);
+      const files = Array.from(e.dataTransfer.files || []);
+      if (files.length === 1 && /\.zip$/i.test(files[0].name)) {
+        try {
+          const zip = await JSZip.loadAsync(files[0]);
+          const out = [];
+          for (const z of Object.values(zip.files).filter(x => !x.dir)) {
+            if (isJunkPath(z.name)) continue;
+            const blob = await z.async("blob");
+            out.push({ path: z.name, blob, size: blob.size });
+          }
+          ingestReplaceFiles(out);
+        } catch (err) { showToast(`Zip error: ${err.message}`, "err"); }
+        return;
+      }
+      try {
+        const collected = [];
+        for (const item of items) {
+          if (item.webkitGetAsEntry) {
+            const entry = item.webkitGetAsEntry();
+            if (entry) collected.push(...await traverseEntry(entry, ""));
+          } else {
+            const f = item.getAsFile();
+            if (f) collected.push({ path: f.name, blob: f, size: f.size });
+          }
+        }
+        if (collected.length) ingestReplaceFiles(collected);
+      } catch (err) {
+        showToast(`Drop error: ${err.message}`, "err");
+      }
+    });
+
+    $("confirmReplaceFilesBtn").addEventListener("click", async () => {
+      const g = state.gamesWorking[state.replacingIdx];
+      if (!g || !state.replaceFiles.length) return;
+      if (!hasGitHubAuth()) {
+        showToast("Connect GitHub in Settings & Setup first.", "warn");
+        closeModal("replaceFilesModal");
+        switchTab("settings");
+        return;
+      }
+      const oversized = state.replaceFiles.find(f => f.size > MAX_BLOCK_BYTES);
+      if (oversized) {
+        showToast(`Blocked: ${oversized.path} exceeds GitHub's 100 MB limit.`, "err");
+        return;
+      }
+      const slug = state.replaceTargetSlug;
+      const prefix = `play/${slug}/`;
+      const cleanOld = $("replaceCleanOldCheck").checked;
+      const addFixed = $("replaceFixedBadgeCheck").checked;
+
+      closeModal("replaceFilesModal");
+      openModal("progressModal");
+      setProgress(`Updating "${g.name}"...`, "Preparing files...", 4);
+      try {
+        const filesToCommit = state.replaceFiles.map(f => ({ path: `${prefix}${f.path}`, content: f.blob }));
+        const newPathSet = new Set(filesToCommit.map(f => f.path));
+        const deletePaths = [];
+
+        if (cleanOld) {
+          setProgress(`Updating "${g.name}"...`, "Scanning old files to remove...", 8);
+          const { owner, repo, branch } = state.settings;
+          const treeRes = await githubFetch(`/repos/${owner}/${repo}/git/trees/${encodeURIComponent(branch)}?recursive=1&_t=${Date.now()}`);
+          for (const item of treeRes.tree || []) {
+            if (item.type === "blob" && item.path.startsWith(prefix) && !newPathSet.has(item.path)) {
+              deletePaths.push(item.path);
+            }
+          }
+        }
+
+        // Update index.html if adding FIXED badge or if entry subfolder changed
+        const desiredLaunch = state.replaceEntryPath && state.replaceEntryPath.includes("/")
+          ? `/play/${slug}/${state.replaceEntryPath.replace(/\/[^/]+$/, "")}/`
+          : `/play/${slug}/`;
+        const needsIndexUpdate = addFixed || (state.replaceEntryPath && desiredLaunch !== g.path);
+        if (needsIndexUpdate) {
+          const baseHtml = await fetchIndexHtml();
+          const parsed = parseIndexHtml(baseHtml);
+          const target = parsed.games.find(x => x.id === g.id || x.path === g.path);
+          if (target) {
+            if (addFixed) target.badge = { text: "FIXED", icon: "fa-solid fa-wrench" };
+            if (state.replaceEntryPath) target.path = desiredLaunch;
+            target.dirty = true;
+            const updatedHtml = serializeGamesIntoHtml(parsed, parsed.games, false);
+            filesToCommit.push({ path: "index.html", content: updatedHtml });
+          }
+        }
+
+        const commit = await atomicCommit({
+          files: filesToCommit,
+          deletePaths,
+          message: `Update game files: ${g.name}`,
+          onProgress: (sub, pct, detail) => setProgress(`Updating "${g.name}"...`, sub, pct, detail)
+        });
+        setTimeout(() => closeModal("progressModal"), 500);
+        showToast(`Replaced files for "${g.name}"${deletePaths.length ? ` (removed ${deletePaths.length} old)` : ""}! Commit ${commit.sha.slice(0, 7)}.`, "ok", 6000);
+        await loadManageGames();
+        pollPagesBuildOnceLater();
+      } catch (err) {
+        closeModal("progressModal");
+        showToast(`Replace failed: ${err.message}`, "err", 7000);
+      }
+    });
+
     $("manageSearch").addEventListener("input", renderManageGames);
     $("manageTagFilter").addEventListener("change", renderManageGames);
     $("refreshGamesBtn").addEventListener("click", () => loadManageGames().catch(e => showToast(e.message, "err")));
@@ -3683,15 +5425,122 @@ export default {
     });
 
     // =========================================================================
-    // TAB 3: UPDATE LOG & SITE CONFIG
+    // TAB 3: UPDATE LOG & SITE CONFIG (+ CHROME ALERT LIMIT GUARD)
     // =========================================================================
+    const CHROME_ALERT_CHAR_LIMIT = 2000;
+    const CHROME_ALERT_LINE_WARN = 22;
+    const CHROME_ALERT_LINE_HIGH = 28;
+
+    function analyzeAlertLimits(text) {
+      const str = String(text || "");
+      const chars = str.length;
+      const lines = str ? str.split("\n").length : 0;
+      const overChars = chars > CHROME_ALERT_CHAR_LIMIT;
+      const nearChars = !overChars && chars >= 1600;
+      const overLines = lines > CHROME_ALERT_LINE_HIGH;
+      const nearLines = !overLines && lines > CHROME_ALERT_LINE_WARN;
+      return {
+        chars,
+        lines,
+        overChars,
+        nearChars,
+        overLines,
+        nearLines,
+        overflowCount: Math.max(0, chars - CHROME_ALERT_CHAR_LIMIT),
+        cutoffContext: overChars ? str.slice(Math.max(0, CHROME_ALERT_CHAR_LIMIT - 35), CHROME_ALERT_CHAR_LIMIT) : ""
+      };
+    }
+
+    function updateAlertLimitUI() {
+      const text = $("updateLogTextarea").value;
+      const info = analyzeAlertLimits(text);
+
+      const charPill = $("logCharCounter");
+      charPill.innerHTML = `<i class="fa-solid fa-font"></i> ${info.chars.toLocaleString()} / 2,000 chars`;
+      charPill.className = `counter-pill ${info.overChars ? "err" : info.nearChars ? "warn" : ""}`;
+
+      const linePill = $("logLineCounter");
+      linePill.innerHTML = `<i class="fa-solid fa-align-left"></i> ${info.lines} line${info.lines === 1 ? "" : "s"}`;
+      linePill.className = `counter-pill ${info.overLines ? "err" : info.nearLines ? "warn" : ""}`;
+
+      // Warning banner + exact cutoff + trim button
+      const warnEl = $("alertLimitWarning");
+      const warnings = [];
+      if (info.overChars) {
+        warnings.push(`<div class="banner banner-err" style="margin-bottom:10px; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+          <div style="flex:1; min-width:220px;">
+            <i class="fa-solid fa-triangle-exclamation" style="margin-right:6px;"></i>
+            <b>Exceeds Chrome's 2,000-character limit by ${info.overflowCount.toLocaleString()} chars!</b><br>
+            <span style="font-size:12px;">Chrome cuts off right after: <code class="inline-code">...${escapeHtml(info.cutoffContext.replace(/\n/g, "↵"))}</code></span>
+          </div>
+          <button type="button" class="btn btn-sm btn-danger" id="trimLogBtn"><i class="fa-solid fa-scissors"></i> Trim to 2,000 chars</button>
+        </div>`);
+      } else if (info.nearChars) {
+        warnings.push(`<div class="banner banner-warn" style="margin-bottom:10px;">
+          <i class="fa-solid fa-circle-info"></i>
+          <div>Getting close to Chrome's 2,000-char limit (<b>${(CHROME_ALERT_CHAR_LIMIT - info.chars).toLocaleString()} chars remaining</b>). Consider removing older entries soon.</div>
+        </div>`);
+      }
+      if (info.nearLines || info.overLines) {
+        warnings.push(`<div class="banner banner-warn" style="margin-bottom:10px;">
+          <i class="fa-solid fa-arrows-up-down"></i>
+          <div><b>${info.lines} lines</b> — Chrome only shows about ${CHROME_ALERT_LINE_WARN} lines before clipping/scrolling the alert dialog.</div>
+        </div>`);
+      }
+      warnEl.innerHTML = warnings.join("");
+      const trimBtn = $("trimLogBtn");
+      if (trimBtn) {
+        trimBtn.addEventListener("click", () => {
+          $("updateLogTextarea").value = text.slice(0, CHROME_ALERT_CHAR_LIMIT);
+          updateAlertLimitUI();
+          showToast("Trimmed Update Log to 2,000 characters.", "info");
+        });
+      }
+
+      // Realistic Chrome Alert Preview
+      const origin = window.location.hostname || "poopygames";
+      $("chromeAlertOrigin").textContent = `${origin} says`;
+      const bodyEl = $("chromeAlertBody");
+      const rawLines = text.split("\n");
+      let charPos = 0;
+      let cutoffInserted = false;
+      const renderedParts = [];
+      for (let i = 0; i < rawLines.length; i++) {
+        if (i === CHROME_ALERT_LINE_WARN) {
+          renderedParts.push(`<span class="chrome-fold-marker">~${CHROME_ALERT_LINE_WARN}-line Chrome visible fold (scrolls/clips below)</span>`);
+        }
+        const line = rawLines[i];
+        const lineEnd = charPos + line.length;
+        if (!cutoffInserted && lineEnd > CHROME_ALERT_CHAR_LIMIT) {
+          const splitAt = Math.max(0, CHROME_ALERT_CHAR_LIMIT - charPos);
+          const before = line.slice(0, splitAt);
+          const after = line.slice(splitAt);
+          renderedParts.push(
+            escapeHtml(before) +
+            `<span class="chrome-cutoff-marker">CHROME CUTS OFF HERE (${info.overflowCount.toLocaleString()} chars lost below)</span>` +
+            `<span class="chrome-truncated-tail">${escapeHtml(after)}</span>`
+          );
+          cutoffInserted = true;
+        } else if (cutoffInserted) {
+          renderedParts.push(`<span class="chrome-truncated-tail">${escapeHtml(line)}</span>`);
+        } else {
+          renderedParts.push(escapeHtml(line));
+        }
+        charPos = lineEnd + 1;
+      }
+      bodyEl.innerHTML = renderedParts.join("\n") || '<span style="color:#777;">(empty update log)</span>';
+    }
+
     async function loadConfigTab() {
       const html = state.rawIndexHtml || await fetchIndexHtml();
       const log = extractUpdateLog(html);
       $("updateLogTextarea").value = log !== null ? log : "";
       $("disclaimerTextarea").value = extractDisclaimer(html);
       $("exitUrlInput").value = extractExitUrl(html);
+      updateAlertLimitUI();
     }
+
+    $("updateLogTextarea").addEventListener("input", updateAlertLimitUI);
 
     $("reloadConfigBtn").addEventListener("click", async () => {
       await fetchIndexHtml();
@@ -3711,6 +5560,7 @@ export default {
       if (vIdx >= 0) lines.splice(vIdx, 0, ...header);
       else lines.unshift(...header);
       $("updateLogTextarea").value = lines.join("\n");
+      updateAlertLimitUI();
       $("updateLogTextarea").focus();
     });
 
@@ -3739,6 +5589,11 @@ export default {
       if (!hasGitHubAuth()) {
         showToast("Connect GitHub first or use Export index.html.", "warn");
         switchTab("settings");
+        return;
+      }
+      const info = analyzeAlertLimits($("updateLogTextarea").value);
+      if ($("enforceAlertLimitCheck").checked && info.overChars) {
+        showToast(`Blocked: Update Log is ${info.chars.toLocaleString()} chars (Chrome cuts off at 2,000). Trim it or uncheck the limit guard.`, "err", 6500);
         return;
       }
       openModal("progressModal");
@@ -4014,7 +5869,7 @@ export default {
 
       try {
         const commits = await githubFetch(`/repos/${owner}/${repo}/commits?sha=${encodeURIComponent(branch)}&per_page=15`);
-        cArea.innerHTML = (commits || []).map(c => {
+        cArea.innerHTML = (commits || []).map((c, ci) => {
           const msg = (c.commit.message || "").split("\n")[0];
           const author = (c.commit.author && c.commit.author.name) || (c.author && c.author.login) || "Unknown";
           const when = c.commit.author && c.commit.author.date ? timeAgo(c.commit.author.date) : "";
@@ -4024,13 +5879,50 @@ export default {
                 <div class="commit-msg">${escapeHtml(msg)}</div>
                 <div class="commit-meta">${escapeHtml(author)} · ${escapeHtml(when)} · <code class="inline-code">${escapeHtml(c.sha.slice(0, 7))}</code></div>
               </div>
-              <a href="${escapeAttr(c.html_url)}" target="_blank" rel="noopener" class="btn btn-sm"><i class="fa-brands fa-github"></i> View</a>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                ${ci > 0 ? `<button type="button" class="btn btn-sm btn-warning" onclick="window.__rollbackIndex('${escapeJsSingle(c.sha)}', '${escapeJsSingle(msg)}')" title="Restore index.html from this commit"><i class="fa-solid fa-rotate-left"></i> Rollback index.html</button>` : ""}
+                <a href="${escapeAttr(c.html_url)}" target="_blank" rel="noopener" class="btn btn-sm"><i class="fa-brands fa-github"></i> View</a>
+              </div>
             </div>`;
         }).join("") || "No commits found.";
       } catch (err) {
         cArea.innerHTML = `<div class="banner banner-err" style="margin-bottom:0;"><i class="fa-solid fa-circle-xmark"></i><div>Failed to load commits: ${escapeHtml(err.message)}</div></div>`;
       }
     }
+
+    window.__rollbackIndex = async (sha, msg) => {
+      const short = sha.slice(0, 7);
+      if (!confirm(`Rollback index.html to commit ${short} ("${msg}")?\n\nThis creates a new commit restoring index.html without deleting any game files in /play/ or /icons/.`)) return;
+      openModal("progressModal");
+      setProgress("Rolling back index.html...", `Fetching commit ${short}...`, 15);
+      try {
+        const { owner, repo } = state.settings;
+        const commitObj = await githubFetch(`/repos/${owner}/${repo}/git/commits/${sha}`);
+        const treeObj = await githubFetch(`/repos/${owner}/${repo}/git/trees/${commitObj.tree.sha}`);
+        const idxEntry = (treeObj.tree || []).find(t => t.path === "index.html");
+        if (!idxEntry || !idxEntry.sha) {
+          throw new Error(`index.html was not found in commit ${short}`);
+        }
+        setProgress("Rolling back index.html...", "Downloading historical index.html...", 40);
+        const blobObj = await githubFetch(`/repos/${owner}/${repo}/git/blobs/${idxEntry.sha}`);
+        const restoredHtml = base64ToUtf8(blobObj.content);
+        const newCommit = await atomicCommit({
+          files: [{ path: "index.html", content: restoredHtml }],
+          message: `Rollback index.html to ${short}`,
+          onProgress: (sub, pct, detail) => setProgress("Rolling back index.html...", sub, pct, detail)
+        });
+        state.rawIndexHtml = restoredHtml;
+        state.parsedDoc = parseIndexHtml(restoredHtml);
+        state.gamesWorking = state.parsedDoc.games.map(x => ({ ...x }));
+        setTimeout(() => closeModal("progressModal"), 500);
+        showToast(`Rolled back index.html to ${short}! New commit: ${newCommit.sha.slice(0, 7)}.`, "ok", 6000);
+        renderManageGames();
+        await loadDeploysAndHistory();
+      } catch (err) {
+        closeModal("progressModal");
+        showToast(`Rollback failed: ${err.message}`, "err", 7000);
+      }
+    };
 
     $("refreshDeploysBtn").addEventListener("click", loadDeploysAndHistory);
 
