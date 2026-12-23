@@ -1509,6 +1509,10 @@
           <i class="fa-solid fa-gamepad"></i> Manage Games
           <span class="nav-badge" id="navGameCount">—</span>
         </button>
+        <button class="nav-item" data-tab="tester">
+          <i class="fa-solid fa-vial-circle-check"></i> Game Tester
+          <span class="nav-badge warn" id="navTesterCount" style="display:none;">0</span>
+        </button>
         <button class="nav-item" data-tab="config">
           <i class="fa-solid fa-sliders"></i> Log &amp; Config
         </button>
@@ -1959,6 +1963,102 @@
                 </thead>
                 <tbody id="manageGamesTbody">
                   <tr><td colspan="5" style="text-align:center; padding:32px; color:var(--text-muted);">Loading game directory...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2B: GAME TESTER & AUTO-FIXER ==================== -->
+        <section class="tab-pane" id="tab-tester">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title"><i class="fa-solid fa-vial-circle-check" style="color:var(--accent)"></i> Game Tester &amp; Auto-Fixer</h2>
+                <p class="panel-sub">Automatically checks every game on your current Wi-Fi for 404s, dead external hosts (<code class="inline-code">repl.co</code>), Wi-Fi-blocked embeds, missing local scripts, and fixable broken paths.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" id="runGameTestBtn"><i class="fa-solid fa-play"></i> Run All Tests</button>
+                <button type="button" class="btn btn-danger btn-sm" id="stopGameTestBtn" disabled><i class="fa-solid fa-stop"></i> Stop</button>
+              </div>
+            </div>
+
+            <div class="banner banner-info" style="margin-bottom:14px;">
+              <i class="fa-solid fa-wifi"></i>
+              <div>Run this while connected to your <b>school Wi-Fi</b> to catch external game embeds blocked by your network — plus 404s, dead hosts (<code class="inline-code">repl.co</code>, <code class="inline-code">uv.hop.sh</code>), missing local scripts, and auto-fixable paths.</div>
+            </div>
+
+            <div class="form-row" style="align-items:center; margin-bottom:14px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="inline-check">
+                  <input type="checkbox" id="testerDeepIframeCheck">
+                  <span>Deep iframe runtime check (catches JS crashes &amp; blank pages, slower)</span>
+                </label>
+              </div>
+              <div class="form-group" style="margin-bottom:0; display:flex; align-items:center; gap:10px; justify-content:flex-end;">
+                <label class="field-label" for="testerTimeoutSelect" style="margin:0; white-space:nowrap;">Timeout per check:</label>
+                <select id="testerTimeoutSelect" style="width:auto; min-width:92px;">
+                  <option value="4000">4s</option>
+                  <option value="6000" selected>6s</option>
+                  <option value="10000">10s</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="testerProgressWrap" style="display:none; margin-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+                <span id="testerProgressLabel" style="font-weight:700; color:#fff;">Testing 0 / 0...</span>
+                <span id="testerProgressCurrent" class="mono" style="color:var(--text-muted); font-size:12px;"></span>
+              </div>
+              <div class="progress-track" style="margin:0;">
+                <div class="progress-fill" id="testerProgressFill"></div>
+              </div>
+            </div>
+
+            <div class="stats-grid" id="testerStatsGrid">
+              <div class="stat-card"><div class="stat-val" id="tStatTested">0</div><div class="stat-label">Tested</div></div>
+              <div class="stat-card"><div class="stat-val ok" id="tStatOk">0</div><div class="stat-label">Working</div></div>
+              <div class="stat-card"><div class="stat-val err" id="tStatBroken">0</div><div class="stat-label">Broken (404 / Crash)</div></div>
+              <div class="stat-card"><div class="stat-val err" id="tStatBlocked">0</div><div class="stat-label">Blocked / Dead Wi-Fi</div></div>
+              <div class="stat-card"><div class="stat-val warn" id="tStatFixable">0</div><div class="stat-label">Fixable</div></div>
+            </div>
+
+            <div class="toolbar" style="margin-bottom:12px;">
+              <select id="testerFilterSelect">
+                <option value="all">All Results</option>
+                <option value="broken_blocked">Broken &amp; Blocked</option>
+                <option value="fixable">Fixable</option>
+                <option value="external">External Embeds</option>
+                <option value="ok">Working</option>
+              </select>
+              <button type="button" class="btn btn-sm" id="testerSelectBrokenBtn">Select All Broken/Blocked</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="testerSelectNoneBtn">Select None</button>
+              <div style="margin-left:auto; display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-warning" id="testerAutoFixAllBtn" disabled>
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Fix All Fixable
+                </button>
+                <button type="button" class="btn btn-sm btn-danger" id="testerMarkBrokenBtn" disabled>
+                  <i class="fa-solid fa-link-slash"></i> Mark Selected BROKEN &amp; Move to Bottom
+                </button>
+                <button type="button" class="btn btn-sm" id="testerUnmarkWorkingBtn" disabled>
+                  <i class="fa-solid fa-broom"></i> Clear BROKEN from Working
+                </button>
+              </div>
+            </div>
+
+            <div class="game-list-wrap">
+              <table class="games-table">
+                <thead>
+                  <tr>
+                    <th style="width:38px; text-align:center;"></th>
+                    <th>Game &amp; Path</th>
+                    <th style="width:165px;">Status</th>
+                    <th>Details / External Domain</th>
+                    <th style="text-align:right; width:195px;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="testerResultsTbody">
+                  <tr><td colspan="5" style="text-align:center; padding:32px; color:var(--text-muted);">Click <b>Run All Tests</b> above to scan your games on this network.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -2585,6 +2685,14 @@ export default {
       replacePathIssues: [],
       replacePreFixBackup: null,
 
+      // Game Tester state
+      tester: {
+        running: false,
+        abort: false,
+        results: new Map(), // game.id -> result object
+        selectedIds: new Set()
+      },
+
       // Audit state
       lastAuditReport: null
     };
@@ -3158,6 +3266,7 @@ export default {
     const TAB_TITLES = {
       add: "Add Game",
       manage: "Manage Games",
+      tester: "Game Tester & Auto-Fixer",
       config: "Update Log & Site Config",
       health: "Site Health & Audit",
       deploys: "Deployments & History",
@@ -6005,6 +6114,613 @@ export default {
     $("downloadWorkerBtn").addEventListener("click", () => {
       downloadBlob(new Blob([WORKER_TEMPLATE], { type: "text/javascript;charset=utf-8" }), "worker.js");
       showToast("Downloaded worker.js", "ok");
+    });
+
+    // =========================================================================
+    // TAB 2B: GAME TESTER & AUTO-FIXER
+    // =========================================================================
+    const DEAD_EMBED_HOSTS = [
+      /\.repl\.co$/i,
+      /^uv\.hop\.sh$/i
+    ];
+    const AD_IFRAME_HOSTS = [
+      /(^|\.)serve\.playsaurus\.com$/i,
+      /(^|\.)googlesyndication\.com$/i,
+      /(^|\.)doubleclick\.net$/i,
+      /(^|\.)adservice\.google\.com$/i,
+      /(^|\.)amazon-adsystem\.com$/i
+    ];
+
+    function isDeadEmbedHost(host) {
+      return DEAD_EMBED_HOSTS.some(re => re.test(String(host || "")));
+    }
+
+    function extractPrimaryExternalIframe(html) {
+      const re = /<iframe\b[^>]*\bsrc\s*=\s*(["'])(https?:\/\/[^"']+)\1[^>]*>/gi;
+      let m;
+      while ((m = re.exec(String(html || ""))) !== null) {
+        const rawUrl = m[2];
+        try {
+          const parsed = new URL(rawUrl);
+          if (AD_IFRAME_HOSTS.some(h => h.test(parsed.hostname))) continue;
+          return { url: rawUrl, host: parsed.hostname };
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    function applyMarkBrokenAndMoveToBottom(gamesList, selectedIdSet) {
+      const staying = [];
+      const moving = [];
+      for (const g of gamesList) {
+        if (selectedIdSet.has(g.id)) {
+          const nextTags = g.tags.includes("stream") ? g.tags.slice() : [...g.tags, "stream"];
+          moving.push({
+            ...g,
+            tags: nextTags,
+            badge: { text: "BROKEN", icon: "fa-solid fa-link-slash" },
+            dirty: true,
+            unclosed: false
+          });
+        } else {
+          staying.push(g);
+        }
+      }
+      return [...staying, ...moving];
+    }
+
+    function makeTimeoutSignal(ms) {
+      if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+        return AbortSignal.timeout(ms);
+      }
+      const ctrl = new AbortController();
+      setTimeout(() => ctrl.abort(), ms);
+      return ctrl.signal;
+    }
+
+    function resolveGameEntryInfo(gamePath) {
+      const rel = String(gamePath || "").replace(/^\/+/, "");
+      if (!rel) return null;
+      if (/\.(html?|php|xhtml)$/i.test(rel)) {
+        const dir = rel.includes("/") ? rel.replace(/\/[^/]+$/, "/") : "";
+        return { entryUrl: rel, entryRepoPath: rel, dir };
+      }
+      const dir = rel.endsWith("/") ? rel : `${rel}/`;
+      return { entryUrl: `${dir}index.html`, fallbackUrl: dir, entryRepoPath: `${dir}index.html`, dir };
+    }
+
+    async function checkUrlExists(url, timeoutMs) {
+      try {
+        const r = await fetch(url, { method: "HEAD", cache: "no-store", signal: makeTimeoutSignal(timeoutMs) });
+        if (r.ok) return true;
+        if (r.status === 405) {
+          const g = await fetch(url, { method: "GET", cache: "no-store", signal: makeTimeoutSignal(timeoutMs) });
+          return g.ok;
+        }
+        return false;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    async function runDeepIframeCheck(entryUrl, timeoutMs) {
+      return new Promise(resolve => {
+        const waitMs = Math.min(2500, timeoutMs);
+        const iframe = document.createElement("iframe");
+        iframe.style.cssText = "width:320px;height:240px;position:fixed;left:-9999px;top:-9999px;opacity:0;pointer-events:none;border:0;";
+        let settled = false;
+        let firstErr = "";
+
+        const finish = result => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          try { iframe.remove(); } catch (_) {}
+          resolve(result);
+        };
+
+        const timer = setTimeout(() => {
+          if (firstErr) finish({ ok: false, reason: `Runtime error: ${firstErr}` });
+          else finish({ ok: true });
+        }, waitMs + 1500);
+
+        iframe.addEventListener("load", () => {
+          try {
+            const win = iframe.contentWindow;
+            if (win) {
+              win.addEventListener("error", ev => {
+                if (!firstErr) firstErr = (ev && ev.message) || "Uncaught JS error";
+              });
+            }
+          } catch (_) {}
+          setTimeout(() => {
+            if (firstErr) {
+              finish({ ok: false, reason: `Runtime error: ${firstErr}` });
+              return;
+            }
+            try {
+              const doc = iframe.contentDocument;
+              if (doc && doc.body) {
+                const hasContent = doc.body.children.length > 0 || (doc.body.textContent || "").trim().length > 0;
+                const hasGameEl = Boolean(doc.querySelector("canvas,iframe,script,embed,object,svg"));
+                if (!hasContent && !hasGameEl) {
+                  finish({ ok: false, reason: "Blank page (no visible elements or canvas)" });
+                  return;
+                }
+              }
+            } catch (_) {}
+            finish({ ok: true });
+          }, waitMs);
+        });
+
+        iframe.addEventListener("error", () => finish({ ok: false, reason: "Iframe failed to load" }));
+        iframe.src = entryUrl;
+        document.body.appendChild(iframe);
+      });
+    }
+
+    async function testSingleGame(game, { deepIframe = false, timeoutMs = 6000 } = {}) {
+      if (!game.path || /404\.html$/i.test(game.path)) {
+        return { id: game.id, status: "broken", reason: "Points to /404.html or empty path" };
+      }
+
+      const info = resolveGameEntryInfo(game.path);
+      if (!info) {
+        return { id: game.id, status: "broken", reason: "Invalid launch path" };
+      }
+
+      // Fetch entry HTML (same-origin)
+      let entryHtml = "";
+      let usedUrl = info.entryUrl;
+      try {
+        let res = await fetch(`${info.entryUrl}?_t=${Date.now()}`, { cache: "no-store", signal: makeTimeoutSignal(timeoutMs) });
+        if (!res.ok && info.fallbackUrl) {
+          usedUrl = info.fallbackUrl;
+          res = await fetch(`${info.fallbackUrl}?_t=${Date.now()}`, { cache: "no-store", signal: makeTimeoutSignal(timeoutMs) });
+        }
+        if (!res.ok) {
+          return { id: game.id, status: "broken", reason: `HTTP ${res.status} (${usedUrl})` };
+        }
+        entryHtml = await res.text();
+      } catch (err) {
+        return { id: game.id, status: "broken", reason: `Entry fetch failed (${usedUrl}): ${err.message}` };
+      }
+
+      // 1. Check primary external game iframe (ignoring ad iframes)
+      const extIframe = extractPrimaryExternalIframe(entryHtml);
+      if (extIframe) {
+        if (isDeadEmbedHost(extIframe.host)) {
+          return {
+            id: game.id,
+            status: "blocked",
+            isExternal: true,
+            externalHost: extIframe.host,
+            externalUrl: extIframe.url,
+            reason: `Dead external host (${extIframe.host})`
+          };
+        }
+        try {
+          await fetch(extIframe.url, { mode: "no-cors", cache: "no-store", signal: makeTimeoutSignal(timeoutMs) });
+          return {
+            id: game.id,
+            status: "ok",
+            isExternal: true,
+            externalHost: extIframe.host,
+            externalUrl: extIframe.url,
+            reason: `External embed reachable (${extIframe.host})`
+          };
+        } catch (_) {
+          return {
+            id: game.id,
+            status: "blocked",
+            isExternal: true,
+            externalHost: extIframe.host,
+            externalUrl: extIframe.url,
+            reason: `Blocked or unreachable on this Wi-Fi (${extIframe.host})`
+          };
+        }
+      }
+
+      // 2. Check local core <script src="..."> assets & detect fixable paths
+      const scriptRe = /<script\b[^>]*\bsrc\s*=\s*(["'])([^"']+)\1/gi;
+      const ignoreRootScripts = /^\/(js\/main\.js|cloak\.js|adinLoader\.js|cdn-cgi\/)/i;
+      const checkedScripts = [];
+      let sm;
+      while ((sm = scriptRe.exec(entryHtml)) !== null && checkedScripts.length < 6) {
+        const ref = sm[2].trim();
+        if (!ref || /^(https?:|\/\/|data:|javascript:)/i.test(ref)) continue;
+        if (ignoreRootScripts.test(ref)) continue;
+        checkedScripts.push(ref);
+      }
+
+      const fixPlan = [];
+      const missingUnfixable = [];
+      for (const ref of checkedScripts) {
+        const cleanRef = ref.split("?")[0].split("#")[0];
+        if (!cleanRef) continue;
+        const resolved = cleanRef.startsWith("/") ? cleanRef.replace(/^\/+/, "") : `${info.dir}${cleanRef.replace(/^\.\//, "")}`;
+        const exists = await checkUrlExists(resolved, timeoutMs);
+        if (exists) continue;
+
+        // Try auto-fix candidates: strip leading '/' or check basename in game root
+        let fixedRef = "";
+        if (cleanRef.startsWith("/")) {
+          const candRel = cleanRef.replace(/^\/+/, "");
+          if (await checkUrlExists(`${info.dir}${candRel}`, timeoutMs)) {
+            fixedRef = `./${candRel}`;
+          }
+        }
+        if (!fixedRef && cleanRef.includes("/")) {
+          const baseName = cleanRef.split("/").pop();
+          if (baseName && await checkUrlExists(`${info.dir}${baseName}`, timeoutMs)) {
+            fixedRef = `./${baseName}`;
+          }
+        }
+
+        if (fixedRef) {
+          fixPlan.push({ oldRef: ref, newRef: fixedRef, entryRepoPath: info.entryRepoPath });
+        } else {
+          missingUnfixable.push(ref);
+        }
+      }
+
+      if (fixPlan.length > 0) {
+        return {
+          id: game.id,
+          status: "fixable",
+          fixPlan,
+          reason: `Broken path ${fixPlan[0].oldRef} → fixable to ${fixPlan[0].newRef}` + (fixPlan.length > 1 ? ` (+${fixPlan.length - 1} more)` : "")
+        };
+      }
+      if (missingUnfixable.length > 0) {
+        return {
+          id: game.id,
+          status: "broken",
+          reason: `Missing required script: ${missingUnfixable[0]}` + (missingUnfixable.length > 1 ? ` (+${missingUnfixable.length - 1} more)` : "")
+        };
+      }
+
+      // 3. Optional deep iframe runtime check
+      if (deepIframe) {
+        const rt = await runDeepIframeCheck(usedUrl, timeoutMs);
+        if (!rt.ok) {
+          return { id: game.id, status: "broken", reason: rt.reason };
+        }
+      }
+
+      return { id: game.id, status: "ok", reason: "Entry HTML & core scripts loaded OK" };
+    }
+
+    function updateTesterStatsAndButtons() {
+      const results = [...state.tester.results.values()];
+      const tested = results.length;
+      const ok = results.filter(r => r.status === "ok").length;
+      const broken = results.filter(r => r.status === "broken").length;
+      const blocked = results.filter(r => r.status === "blocked").length;
+      const fixable = results.filter(r => r.status === "fixable").length;
+
+      $("tStatTested").textContent = String(tested);
+      $("tStatOk").textContent = String(ok);
+      $("tStatBroken").textContent = String(broken);
+      $("tStatBlocked").textContent = String(blocked);
+      $("tStatFixable").textContent = String(fixable);
+
+      const issues = broken + blocked + fixable;
+      const badge = $("navTesterCount");
+      if (issues > 0) {
+        badge.style.display = "inline-block";
+        badge.textContent = String(issues);
+      } else {
+        badge.style.display = "none";
+      }
+
+      $("testerAutoFixAllBtn").disabled = fixable === 0 || state.tester.running;
+      $("testerMarkBrokenBtn").disabled = state.tester.selectedIds.size === 0 || state.tester.running;
+      $("testerMarkBrokenBtn").innerHTML = `<i class="fa-solid fa-link-slash"></i> Mark Selected BROKEN (${state.tester.selectedIds.size}) &amp; Move to Bottom`;
+
+      const workingMarkedBroken = state.gamesWorking.filter(g => {
+        const res = state.tester.results.get(g.id);
+        return res && res.status === "ok" && g.badge && String(g.badge.text || "").trim().toUpperCase() === "BROKEN";
+      }).length;
+      $("testerUnmarkWorkingBtn").disabled = workingMarkedBroken === 0 || state.tester.running;
+      $("testerUnmarkWorkingBtn").innerHTML = `<i class="fa-solid fa-broom"></i> Clear BROKEN from Working${workingMarkedBroken ? ` (${workingMarkedBroken})` : ""}`;
+    }
+
+    function renderTesterResults() {
+      updateTesterStatsAndButtons();
+      const tbody = $("testerResultsTbody");
+      const filter = $("testerFilterSelect").value;
+      const games = state.gamesWorking || [];
+      if (state.tester.results.size === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:32px; color:var(--text-muted);">Click <b>Run All Tests</b> above to scan your games on this network.</td></tr>`;
+        return;
+      }
+
+      const rows = games
+        .map(g => ({ g, res: state.tester.results.get(g.id) }))
+        .filter(({ res }) => {
+          if (!res) return false;
+          if (filter === "broken_blocked") return res.status === "broken" || res.status === "blocked";
+          if (filter === "fixable") return res.status === "fixable";
+          if (filter === "external") return Boolean(res.isExternal);
+          if (filter === "ok") return res.status === "ok";
+          return true;
+        });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:26px; color:var(--text-muted);">No results match this filter.</td></tr>`;
+        return;
+      }
+
+      const statusChip = res => {
+        if (res.status === "ok") return `<span class="chip" style="background:rgba(34,197,94,0.16);color:#86efac;border-color:rgba(34,197,94,0.4);"><i class="fa-solid fa-circle-check"></i> ${res.isExternal ? "REACHABLE" : "WORKING"}</span>`;
+        if (res.status === "blocked") return `<span class="chip bad"><i class="fa-solid fa-ban"></i> BLOCKED / DEAD</span>`;
+        if (res.status === "fixable") return `<span class="chip unclosed"><i class="fa-solid fa-wrench"></i> FIXABLE</span>`;
+        return `<span class="chip bad"><i class="fa-solid fa-circle-xmark"></i> BROKEN</span>`;
+      };
+
+      tbody.innerHTML = rows.map(({ g, res }) => {
+        const checked = state.tester.selectedIds.has(g.id);
+        const alreadyBroken = g.badge && String(g.badge.text || "").trim().toUpperCase() === "BROKEN";
+        return `<tr>
+          <td style="text-align:center;">
+            <input type="checkbox" style="accent-color:var(--accent); width:16px; height:16px; cursor:pointer;" ${checked ? "checked" : ""} onchange="window.__testerToggleSelect('${escapeJsSingle(g.id)}', this.checked)">
+          </td>
+          <td>
+            <div style="font-weight:700; color:#fff;">${escapeHtml(g.name)} ${alreadyBroken ? `<span class="chip badge-chip" style="font-size:10px;">BROKEN</span>` : ""}</div>
+            <div class="mono" style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(g.path || "")}</div>
+          </td>
+          <td>${statusChip(res)}</td>
+          <td style="font-size:12.5px; color:#ddd;">
+            ${escapeHtml(res.reason || "")}
+            ${res.externalHost ? `<div class="mono" style="font-size:11px; color:var(--text-muted); margin-top:2px;">Host: ${escapeHtml(res.externalHost)}</div>` : ""}
+          </td>
+          <td>
+            <div class="row-actions">
+              ${res.status === "fixable" ? `<button type="button" class="btn btn-sm btn-warning" title="Auto-Fix" onclick="window.__testerAutoFixOne('${escapeJsSingle(g.id)}')"><i class="fa-solid fa-wand-magic-sparkles"></i> Fix</button>` : ""}
+              <a class="btn btn-icon btn-sm" title="Open Game" href="${escapeAttr(resolvePreviewUrl(g.path))}" target="_blank" rel="noopener"><i class="fa-solid fa-play"></i></a>
+              <button type="button" class="btn btn-icon btn-sm" title="Re-test" onclick="window.__testerRetestOne('${escapeJsSingle(g.id)}')"><i class="fa-solid fa-rotate"></i></button>
+            </div>
+          </td>
+        </tr>`;
+      }).join("");
+    }
+
+    window.__testerToggleSelect = (id, checked) => {
+      if (checked) state.tester.selectedIds.add(id);
+      else state.tester.selectedIds.delete(id);
+      updateTesterStatsAndButtons();
+    };
+
+    window.__testerRetestOne = async id => {
+      const g = state.gamesWorking.find(x => x.id === id);
+      if (!g) return;
+      const deepIframe = $("testerDeepIframeCheck").checked;
+      const timeoutMs = Number($("testerTimeoutSelect").value) || 6000;
+      showToast(`Re-testing "${g.name}"...`, "info", 1500);
+      const res = await testSingleGame(g, { deepIframe, timeoutMs });
+      state.tester.results.set(g.id, res);
+      if (res.status === "broken" || res.status === "blocked") state.tester.selectedIds.add(g.id);
+      else state.tester.selectedIds.delete(g.id);
+      renderTesterResults();
+      showToast(`"${g.name}": ${res.status.toUpperCase()} — ${res.reason}`, res.status === "ok" ? "ok" : "warn");
+    };
+
+    async function applyAutoFixForResults(fixableResults) {
+      if (!fixableResults.length) return;
+      if (!hasGitHubAuth()) {
+        showToast("Connect GitHub in Settings & Setup first to commit auto-fixes.", "warn");
+        switchTab("settings");
+        return;
+      }
+      openModal("progressModal");
+      setProgress("Auto-Fixing Games...", `Preparing ${fixableResults.length} game(s)...`, 5);
+      try {
+        const { owner, repo, branch } = state.settings;
+        const filesToCommit = [];
+        for (let i = 0; i < fixableResults.length; i++) {
+          const res = fixableResults[i];
+          const entryPath = res.fixPlan[0].entryRepoPath;
+          setProgress("Auto-Fixing Games...", `Reading ${entryPath}...`, 10 + Math.round((i / fixableResults.length) * 50), entryPath);
+          let html = "";
+          try {
+            const blobUrl = `/repos/${owner}/${repo}/contents/${entryPath.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(branch)}&_t=${Date.now()}`;
+            const meta = await githubFetch(blobUrl);
+            html = base64ToUtf8(meta.content);
+          } catch (_) {
+            const liveRes = await fetch(`${entryPath}?_t=${Date.now()}`, { cache: "no-store" });
+            html = await liveRes.text();
+          }
+          let updated = html;
+          for (const f of res.fixPlan) {
+            updated = updated.split(f.oldRef).join(f.newRef);
+          }
+          if (updated !== html) {
+            filesToCommit.push({ path: entryPath, content: updated });
+          }
+        }
+        if (!filesToCommit.length) {
+          closeModal("progressModal");
+          showToast("No file changes were needed.", "info");
+          return;
+        }
+        const commit = await atomicCommit({
+          files: filesToCommit,
+          message: `Auto-fix broken paths in ${filesToCommit.length} game(s)`,
+          onProgress: (sub, pct, detail) => setProgress("Auto-Fixing Games...", sub, pct, detail)
+        });
+        setTimeout(() => closeModal("progressModal"), 500);
+        showToast(`Auto-fixed ${filesToCommit.length} game(s)! Commit ${commit.sha.slice(0, 7)}.`, "ok", 6000);
+        for (const res of fixableResults) {
+          state.tester.results.set(res.id, { ...res, status: "ok", fixPlan: [], reason: "Auto-fixed paths (re-test after Pages rebuild)" });
+        }
+        renderTesterResults();
+      } catch (err) {
+        closeModal("progressModal");
+        showToast(`Auto-fix failed: ${err.message}`, "err", 7000);
+      }
+    }
+
+    window.__testerAutoFixOne = async id => {
+      const res = state.tester.results.get(id);
+      if (!res || res.status !== "fixable" || !res.fixPlan) return;
+      await applyAutoFixForResults([res]);
+    };
+
+    $("testerAutoFixAllBtn").addEventListener("click", async () => {
+      const fixable = [...state.tester.results.values()].filter(r => r.status === "fixable" && r.fixPlan && r.fixPlan.length);
+      if (!fixable.length) return;
+      if (!confirm(`Auto-fix broken script paths in ${fixable.length} game(s) and commit them to GitHub?`)) return;
+      await applyAutoFixForResults(fixable);
+    });
+
+    $("runGameTestBtn").addEventListener("click", async () => {
+      if (state.tester.running) return;
+      if (!state.parsedDoc) {
+        try { await loadManageGames(); } catch (err) { showToast(`Failed to load games: ${err.message}`, "err"); return; }
+      }
+      const games = state.gamesWorking.slice();
+      if (!games.length) return;
+
+      const deepIframe = $("testerDeepIframeCheck").checked;
+      const timeoutMs = Number($("testerTimeoutSelect").value) || 6000;
+      const concurrency = deepIframe ? 2 : 5;
+
+      state.tester.running = true;
+      state.tester.abort = false;
+      state.tester.results.clear();
+      state.tester.selectedIds.clear();
+      $("runGameTestBtn").disabled = true;
+      $("stopGameTestBtn").disabled = false;
+      $("testerProgressWrap").style.display = "block";
+      $("testerProgressFill").style.width = "0%";
+      renderTesterResults();
+
+      let done = 0;
+      const queue = games.slice();
+      const workers = Array.from({ length: Math.min(concurrency, games.length) }, async () => {
+        while (queue.length > 0 && !state.tester.abort) {
+          const g = queue.shift();
+          if (!g) break;
+          $("testerProgressCurrent").textContent = g.name;
+          const res = await testSingleGame(g, { deepIframe, timeoutMs });
+          state.tester.results.set(g.id, res);
+          if (res.status === "broken" || res.status === "blocked") {
+            state.tester.selectedIds.add(g.id);
+          }
+          done++;
+          $("testerProgressLabel").textContent = `Testing ${done} / ${games.length}...`;
+          $("testerProgressFill").style.width = `${Math.round((done / games.length) * 100)}%`;
+          if (done % 3 === 0 || done === games.length) renderTesterResults();
+        }
+      });
+
+      await Promise.all(workers);
+      state.tester.running = false;
+      $("runGameTestBtn").disabled = false;
+      $("stopGameTestBtn").disabled = true;
+      $("testerProgressLabel").textContent = state.tester.abort ? `Stopped at ${done} / ${games.length}` : `Completed ${done} / ${games.length} tests`;
+      $("testerProgressCurrent").textContent = "";
+      renderTesterResults();
+      showToast(state.tester.abort ? "Game test stopped." : `Finished testing ${done} games!`, state.tester.abort ? "warn" : "ok");
+    });
+
+    $("stopGameTestBtn").addEventListener("click", () => {
+      state.tester.abort = true;
+      $("stopGameTestBtn").disabled = true;
+    });
+
+    $("testerFilterSelect").addEventListener("change", renderTesterResults);
+    $("testerSelectBrokenBtn").addEventListener("click", () => {
+      for (const [id, res] of state.tester.results.entries()) {
+        if (res.status === "broken" || res.status === "blocked") state.tester.selectedIds.add(id);
+      }
+      renderTesterResults();
+    });
+    $("testerSelectNoneBtn").addEventListener("click", () => {
+      state.tester.selectedIds.clear();
+      renderTesterResults();
+    });
+
+    $("testerMarkBrokenBtn").addEventListener("click", async () => {
+      const count = state.tester.selectedIds.size;
+      if (!count) return;
+      if (!hasGitHubAuth()) {
+        showToast("Connect GitHub in Settings & Setup first.", "warn");
+        switchTab("settings");
+        return;
+      }
+      if (!confirm(`Mark ${count} selected game${count === 1 ? "" : "s"} as BROKEN (adds stream tag + BROKEN badge) and move them to the bottom of index.html?`)) return;
+      openModal("progressModal");
+      setProgress("Updating Directory...", "Fetching latest index.html...", 15);
+      try {
+        const html = await fetchIndexHtml();
+        const parsed = parseIndexHtml(html);
+        const reordered = applyMarkBrokenAndMoveToBottom(parsed.games, state.tester.selectedIds);
+        const updatedHtml = serializeGamesIntoHtml(parsed, reordered, false);
+        const commit = await atomicCommit({
+          files: [{ path: "index.html", content: updatedHtml }],
+          message: `Mark ${count} broken/blocked games and move to bottom`,
+          onProgress: (sub, pct, detail) => setProgress("Updating Directory...", sub, pct, detail)
+        });
+        state.rawIndexHtml = updatedHtml;
+        state.parsedDoc = parseIndexHtml(updatedHtml);
+        state.gamesWorking = state.parsedDoc.games.map(x => ({ ...x }));
+        state.tester.selectedIds.clear();
+        setTimeout(() => closeModal("progressModal"), 500);
+        showToast(`Marked ${count} game${count === 1 ? "" : "s"} BROKEN & moved to bottom! Commit ${commit.sha.slice(0, 7)}.`, "ok", 6500);
+        renderManageGames();
+        renderTesterResults();
+        pollPagesBuildOnceLater();
+      } catch (err) {
+        closeModal("progressModal");
+        showToast(`Failed: ${err.message}`, "err", 7000);
+      }
+    });
+
+    $("testerUnmarkWorkingBtn").addEventListener("click", async () => {
+      const toClear = state.gamesWorking.filter(g => {
+        const res = state.tester.results.get(g.id);
+        return res && res.status === "ok" && g.badge && String(g.badge.text || "").trim().toUpperCase() === "BROKEN";
+      });
+      if (!toClear.length) return;
+      if (!hasGitHubAuth()) {
+        showToast("Connect GitHub in Settings & Setup first.", "warn");
+        switchTab("settings");
+        return;
+      }
+      if (!confirm(`Clear the BROKEN badge (and stream tag if present) from ${toClear.length} game${toClear.length === 1 ? "" : "s"} that passed testing?`)) return;
+      const clearIds = new Set(toClear.map(g => g.id));
+      openModal("progressModal");
+      setProgress("Clearing BROKEN Badges...", "Updating index.html...", 25);
+      try {
+        const html = await fetchIndexHtml();
+        const parsed = parseIndexHtml(html);
+        for (const g of parsed.games) {
+          if (clearIds.has(g.id)) {
+            g.badge = null;
+            g.tags = g.tags.filter(t => t !== "stream");
+            g.dirty = true;
+            g.unclosed = false;
+          }
+        }
+        const updatedHtml = serializeGamesIntoHtml(parsed, parsed.games, false);
+        const commit = await atomicCommit({
+          files: [{ path: "index.html", content: updatedHtml }],
+          message: `Clear BROKEN badge from ${toClear.length} working game(s)`,
+          onProgress: (sub, pct, detail) => setProgress("Clearing BROKEN Badges...", sub, pct, detail)
+        });
+        state.rawIndexHtml = updatedHtml;
+        state.parsedDoc = parseIndexHtml(updatedHtml);
+        state.gamesWorking = state.parsedDoc.games.map(x => ({ ...x }));
+        setTimeout(() => closeModal("progressModal"), 500);
+        showToast(`Cleared BROKEN from ${toClear.length} game(s)! Commit ${commit.sha.slice(0, 7)}.`, "ok", 6000);
+        renderManageGames();
+        renderTesterResults();
+      } catch (err) {
+        closeModal("progressModal");
+        showToast(`Failed: ${err.message}`, "err", 7000);
+      }
     });
 
     // =========================================================================
